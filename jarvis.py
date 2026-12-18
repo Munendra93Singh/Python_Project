@@ -169,15 +169,15 @@ class JarvisWindow:
 
         nav_icons = {
             "Command Center": "\U0001F3E0", "AI Core": "\U0001F9E0",
-            "Agents": "\U0001F916", "Tasks": "\U0001F4CB",
-            "Calendar": "\U0001F4C5", "Memory": "\U0001F9E0",
-            "Conversations": "\U0001F4AC", "Knowledge Base": "\U0001F4DA",
-            "Tools & Skills": "\U0001F6E0", "Workflows": "\U0001F500",
+            "Agents": "\U0001F916", "Task Management": "\U0001F4CB",
+            "Project Tracking": "\U0001F4C5", "Performance Analytics": "\U0001F9E0",
+            "Meetings & Calendar": "\U0001F4AC", "Alerts & Notifications": "\U0001F4DA",
+            "Tools & Skills": "\U0001F6E0", "Timesheet": "\U0001F500","Meetings & Calendar": "\U0001F4C5",
         }
         self.nav_buttons = []
-        for index, item in enumerate(("Command Center", "AI Core", "Agents", "Tasks",
-                                      "Calendar", "Memory", "Conversations",
-                                      "Knowledge Base", "Tools & Skills", "Workflows")):
+        for index, item in enumerate(("Command Center", "AI Core", "Agents", "Task Management",
+                                      "Project Tracking", "Performance Analytics", "Meetings & Calendar",
+                                      "Alerts & Notifications", "Tools & Skills", "Timesheet", "Meetings & Calendar")):
             label = f"{nav_icons[item]}  {item}"
             button = tk.Button(menu_column, text=label, anchor="w",
                                command=lambda text=item: self._nav(text),
@@ -850,7 +850,7 @@ class JarvisWindow:
 
         window = tk.Toplevel(self.root)
         self.agent_tracker_window = window
-        window.title("JARVIS | Employee Team Tracker")
+        window.title("Employees Team Tracker")
         self.root.update_idletasks()
         screen_width = window.winfo_screenwidth()
         screen_height = window.winfo_screenheight()
