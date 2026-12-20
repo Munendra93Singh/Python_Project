@@ -1046,6 +1046,7 @@ import time
 import urllib.parse
 import urllib.request
 import webbrowser
+import html
 from pathlib import Path
 
 try:
@@ -1106,6 +1107,7 @@ class JarvisAssistant:
         self.weather_location = WEATHER_LOCATION
         self.awaiting_mood_response = False
         self.awaiting_help_response = False
+        self.youtube_opened = False
         self.active_workspace_module = None
         self.awaiting_workspace_item = False
         self.workspace_voice_draft = ""
@@ -1212,6 +1214,30 @@ class JarvisAssistant:
         normalized = normalized.replace("camera offf", "camera off")
         normalized = normalized.replace("cammera", "camera")
         normalized = normalized.replace("kamera", "camera")
+        if normalized in ("jago", "jarvis jago", "wake up", "jag jao"):
+            self._say_response("Hey Boss, how can I help you?", engine)
+            return
+        if re.search(r"\b(?:camera|camera)\s+(?:zoom|bada|full|fullscreen|maximize)\b",
+                     normalized) or normalized in ("camera zoom", "zoom camera"):
+            self.emit(("ui", "camera_zoom"))
+            self._say_response("Camera band karke Hologram area mein photo zoom kar raha hoon, Boss.", engine)
+            return
+        if re.search(r"\b(?:stop|pause|band)\s+(?:the\s+)?(?:song|music)\b",
+                     normalized) or normalized in ("song stop", "music stop", "gaana stop"):
+            ctypes.windll.user32.keybd_event(0xB3, 0, 0, 0)
+            ctypes.windll.user32.keybd_event(0xB3, 0, 2, 0)
+            self._say_response("Song stop kar diya, Boss.", engine)
+            return
+        if re.search(r"\b(?:close|band)\s+(?:the\s+)?(?:song|music)|(?:song|music)\s+(?:close|band)\b",
+                     normalized):
+            ctypes.windll.user32.keybd_event(0xB2, 0, 0, 0)
+            ctypes.windll.user32.keybd_event(0xB2, 0, 2, 0)
+            ctypes.windll.user32.keybd_event(0x12, 0, 0, 0)
+            ctypes.windll.user32.keybd_event(0x73, 0, 0, 0)
+            ctypes.windll.user32.keybd_event(0x73, 0, 2, 0)
+            ctypes.windll.user32.keybd_event(0x12, 0, 2, 0)
+            self._say_response("Song band kar diya, Boss.", engine)
+            return
         if re.search(
                 r"\b(?:camera|video)\s+(?:on|off|band|chalu|chalu karo|band karo)\b",
                 normalized) or re.search(
@@ -1728,6 +1754,15 @@ class JarvisAssistant:
         if self._matches(normalized, ("shutdown", "system off", "turn off my system", "computer off", "system band")):
             self._say_response("Shutdown ke liye confirm shutdown kahiye. Cancel karne ke liye cancel shutdown kahiye.", engine)
             return
+        exact_volume = re.search(
+            r"\b(?:set\s+)?(?:volume|sound|awaz)\s*(?:to\s*)?"
+            r"(?:at\s*)?(100|[1-9][0-9]?|0)\s*(?:percent|per cent|%)?",
+            normalized)
+        if exact_volume:
+            percent = int(exact_volume.group(1))
+            self._set_volume_percent(percent)
+            self._say_response(f"Volume {percent} percent set kar diya, Boss.", engine)
+            return
         if self._matches(normalized, ("volume up", "increase volume", "volume increase", "volume badhao", "awaz badhao", "sound up")):
             self._change_volume(1)
             self._say_response("Volume badha diya, Sir.", engine)
@@ -1764,6 +1799,45 @@ class JarvisAssistant:
                                       "i am doing well", "i'm doing well", "fine today",
                                       "main theek hun", "mein theek hun")):
             self._say_response("I am glad to hear that, Sir. How can I help you?", engine)
+            return
+
+        if (re.search(r"\b(?:search|find)\b", normalized)
+                and re.search(r"\b(?:song|music|gaana)\b", normalized)
+                and re.search(r"\b(?:pc|computer|my)\b", normalized)):
+            query = re.sub(
+                r"^(?:please\s+)?(?:jarvis\s+)?(?:search|find)\s+(?:for\s+)?",
+                "", normalized).strip()
+            query = re.sub(
+                r"\b(?:song|music|gaana)\b", "", query).strip()
+            query = re.sub(
+                r"\b(?:in|on|from)\s+(?:my\s+)?(?:pc|computer)\b",
+                "", query).strip()
+            query = re.sub(r"\b(?:my\s+)?(?:pc|computer)\b", "", query).strip()
+            query = re.sub(r"\s+", " ", query).strip()
+            response = self._search_local_song(query)
+            self._say_response(response, engine)
+            return
+
+        if re.search(r"\b(?:play|paly|start)\s+(?:a\s+|the\s+|any\s+)?(?:new\s+)?(?:song|music)\b",
+                     normalized) or re.fullmatch(
+                     r"(?:please\s+)?(?:play|paly)\s+.+",
+                     normalized):
+            if not getattr(self, "youtube_opened", False):
+                self._say_response(
+                    "Please open YouTube first. Then say Play a song or Play Song Name.",
+                    engine)
+                return
+            if re.search(r"\b(?:new\s+song|new\s+music|latest\s+song|trending\s+song)\b",
+                         normalized):
+                query = "latest trending new songs"
+            else:
+                query = re.sub(
+                    r"^(?:please\s+)?(?:play|paly)\s+(?:a\s+|the\s+)?",
+                    "", normalized).strip()
+                if not query:
+                    query = "latest trending new songs"
+            response = self._play_youtube_query(query)
+            self._say_response(response, engine)
             return
 
         desktop_action = self._parse_desktop_action(normalized)
@@ -1843,6 +1917,8 @@ class JarvisAssistant:
         text = query.strip().lower()
         text = re.sub(r"[.!?,;:]+", " ", text)
         text = re.sub(r"\s+", " ", text).strip()
+        if text in ("jarvis jago", "jago jarvis", "jarvis jag jao"):
+            return "jago"
         # Speech recognition can spell the name phonetically in Hindi-English.
         wake_names = r"(?:jarvis|jervis|jaris|jarves|jarvice)"
         match = re.match(
@@ -1853,15 +1929,96 @@ class JarvisAssistant:
             return ""
         return None
 
-    @staticmethod
-    def _change_volume(direction):
+    def _get_volume_controller(self):
+        if os.name != "nt":
+            return None
+        try:
+            from pycaw.pycaw import AudioUtilities
+            devices = AudioUtilities.GetSpeakers()
+            return devices.EndpointVolume
+        except Exception as exc:
+            self.emit(("error", f"Volume control unavailable: {exc}"))
+            return None
+
+    def _set_volume_percent(self, percent):
+        percent = max(0, min(100, int(percent)))
+        controller = self._get_volume_controller()
+        if controller is not None:
+            controller.SetMasterVolumeLevelScalar(percent / 100.0, None)
+            controller.SetMute(0, None)
+        self.emit(("ui", "volume_popup", percent))
+        return percent
+
+    def _change_volume(self, direction):
         if os.name != "nt":
             return
-        user32 = ctypes.windll.user32
-        vk = 0xAF if direction > 0 else 0xAE
-        for _ in range(5):
-            user32.keybd_event(vk, 0, 0, 0)
-            user32.keybd_event(vk, 0, 2, 0)
+        controller = self._get_volume_controller()
+        if controller is None:
+            return
+        current = int(round(controller.GetMasterVolumeLevelScalar() * 100))
+        return self._set_volume_percent(current + (5 if direction > 0 else -5))
+
+    def _search_local_song(self, query):
+        audio_extensions = {".mp3", ".wav", ".m4a", ".flac", ".aac", ".ogg", ".wma"}
+        home = Path.home()
+        roots = [
+            home / "Music",
+            home / "Downloads",
+            home / "Desktop",
+            home / "Documents",
+            Path(__file__).resolve().parent / "assets",
+        ]
+        for drive in ("C:\\", "D:\\", "E:\\"):
+            drive_path = Path(drive)
+            if drive_path.exists():
+                for name in ("Music", "Songs", "Audio", "Downloads"):
+                    candidate = drive_path / name
+                    if candidate.exists():
+                        roots.append(candidate)
+
+        matches = []
+        checked = 0
+        normalized_query = " ".join(query.casefold().split())
+        for root in dict.fromkeys(roots):
+            if not root.exists():
+                continue
+            for dirpath, dirnames, filenames in os.walk(root):
+                dirnames[:] = [
+                    name for name in dirnames
+                    if name.casefold() not in {
+                        "node_modules", "__pycache__", "program files",
+                        "program files (x86)", "windows", ".git", "cache",
+                    }]
+                for filename in filenames:
+                    checked += 1
+                    if checked > 20000:
+                        break
+                    suffix = Path(filename).suffix.casefold()
+                    if suffix not in audio_extensions:
+                        continue
+                    full_path = Path(dirpath) / filename
+                    stem = full_path.stem.casefold()
+                    if not normalized_query or normalized_query in stem:
+                        matches.append(full_path)
+                if checked > 20000:
+                    break
+
+        if not matches:
+            return "No audio song found on the PC."
+        if normalized_query:
+            matches.sort(key=lambda path: (
+                0 if normalized_query in path.stem.casefold() else 1,
+                -path.stat().st_mtime if path.exists() else 0,
+            ))
+        else:
+            matches.sort(key=lambda path: path.stat().st_mtime if path.exists() else 0,
+                         reverse=True)
+        selected = matches[0]
+        try:
+            os.startfile(str(selected))
+            return f"Playing local song: {selected.stem}."
+        except (AttributeError, OSError):
+            return f"I found {selected.stem}, but couldn't open it."
 
     def _search_documents(self, term, engine):
         if not term:
@@ -1883,6 +2040,40 @@ class JarvisAssistant:
         os.startfile(str(matches[0]))
         suffix = f" Aur {len(matches)-1} matching files mili." if len(matches) > 1 else ""
         self._say_response(f"File mil gayi aur khol di: {matches[0].name}.{suffix}", engine)
+
+    def _find_youtube_video(self, query):
+        search_url = (
+            "https://www.youtube.com/results?"
+            + urllib.parse.urlencode({"search_query": query}))
+        request = urllib.request.Request(
+            search_url,
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                    "AppleWebKit/537.36 Chrome/131.0 Safari/537.36"),
+                "Accept-Language": "en-US,en;q=0.9",
+            })
+        with urllib.request.urlopen(request, timeout=10) as response:
+            page = response.read().decode("utf-8", errors="replace")
+        video_ids = re.findall(r'"?videoId"?\s*:\s*"([A-Za-z0-9_-]{11})"', page)
+        if not video_ids:
+            video_ids = re.findall(r"/watch\?v=([A-Za-z0-9_-]{11})", page)
+        if not video_ids:
+            return None
+        return video_ids[0]
+
+    def _play_youtube_query(self, query):
+        try:
+            video_id = self._find_youtube_video(query)
+            if not video_id:
+                return "I couldn't find a YouTube result for that song."
+            webbrowser.open(
+                f"https://www.youtube.com/watch?v={video_id}&autoplay=1",
+                new=2)
+            self.youtube_opened = True
+            return f"Playing YouTube result for {query}."
+        except (OSError, TimeoutError, urllib.error.URLError, UnicodeDecodeError):
+            return "I couldn't search YouTube right now."
 
     def _parse_desktop_action(self, text):
         close_words = ("close", "quit", "band kar", "band karo", "band kr", "band kro",
@@ -1915,6 +2106,8 @@ class JarvisAssistant:
         try:
             if app in self.WEB_URLS:
                 webbrowser.open(self.WEB_URLS[app], new=2)
+                if app == "youtube":
+                    self.youtube_opened = True
                 name = {"gmail": "Gmail", "chatgpt": "ChatGPT", "youtube": "YouTube",
                         "naukri": "Naukri.com", "browser": "Browser"}.get(app, app.title())
                 response = f"Boss, {name} open."

@@ -1983,7 +1983,7 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
                 "-CapturePath", str(self.camera_capture_path),
                 "-StatusPath", str(self.camera_status_path),
                 "-StopPath", str(self.camera_stop_path),
-                "-AutoCaptureSeconds", "30", "-IntervalMilliseconds", "900",
+                "-AutoCaptureSeconds", "30", "-IntervalMilliseconds", "1800",
             ]
             self.camera_process = subprocess.Popen(
                 command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
@@ -2489,6 +2489,39 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
 
 
 
+    def _show_volume_popup(self, percent):
+        popup = getattr(self, "volume_popup_window", None)
+        if popup and popup.winfo_exists():
+            popup.destroy()
+        popup = tk.Toplevel(self.root)
+        self.volume_popup_window = popup
+        popup.withdraw()
+        popup.overrideredirect(True)
+        popup.configure(bg="#10243a", highlightbackground="#25d8f2",
+                        highlightthickness=2)
+        popup.transient(self.root)
+
+        card = tk.Frame(popup, bg="#10243a")
+        card.pack(fill="both", expand=True, padx=14, pady=12)
+        tk.Label(card, text="VOLUME", bg="#10243a", fg="#7894a8",
+                 font=("Segoe UI", 7, "bold")).pack()
+        tk.Label(card, text=f"{percent}%", bg="#10243a", fg="#d8eaf3",
+                 font=("Segoe UI", 18, "bold")).pack(pady=(2, 8))
+
+        track = tk.Frame(card, bg="#1a3b50", width=220, height=10)
+        track.pack(fill="x")
+        track.pack_propagate(False)
+        tk.Frame(track, bg="#25d8f2").place(
+            relx=0, rely=0, relwidth=max(0.02, percent / 100.0), relheight=1)
+
+        self.root.update_idletasks()
+        popup.update_idletasks()
+        x = self.root.winfo_rootx() + (self.root.winfo_width() - 248) // 2
+        y = max(8, self.root.winfo_rooty() + self.root.winfo_height() - 128)
+        popup.geometry(f"248x92+{x}+{y}")
+        popup.after_idle(lambda: (popup.deiconify(), popup.lift()))
+        popup.after(10000, lambda: popup.destroy() if popup.winfo_exists() else None)
+
     def _set_activity(self, text):
         self.activity_title.config(text=text)
 
@@ -2599,6 +2632,8 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
                 elif kind == "camera_photo":
                     self._display_captured_photo(event[1])
                 elif kind == "ui":
+                    if event[1] == "volume_popup":
+                        self._show_volume_popup(int(event[2]))
                     if event[1] == "open_meeting_details":
                         self._open_meeting_details(event[2])
                     if event[1] == "close_meeting_details":
@@ -2675,6 +2710,8 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
                         self._close_member_gallery()
                     elif event[1] == "camera_fullscreen":
                         self._open_camera_fullscreen()
+                    elif event[1] == "camera_zoom":
+                        self._open_camera_zoom()
                     elif event[1] == "camera_minimize":
                         self._close_camera_fullscreen()
                     elif event[1] == "exit_jarvis":

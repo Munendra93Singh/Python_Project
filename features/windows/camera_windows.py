@@ -274,6 +274,56 @@ class CameraWindowsMixin:
                 self.camera_fullscreen_poll_id = self.root.after(
                     350, lambda: self._refresh_camera_fullscreen(preview))
 
+    def _open_camera_zoom(self):
+            self._stop_embedded_camera()
+            if not hasattr(self, "sidebar_hologram"):
+                return
+            try:
+                self.sidebar_hologram.pack_forget()
+            except tk.TclError:
+                pass
+            hologram_parent = self.sidebar_hologram.master
+            window = tk.Frame(hologram_parent, bg="#020912")
+            window.pack(fill="both", expand=True, padx=2, pady=2)
+            self.camera_fullscreen_window = window
+
+            titlebar = tk.Frame(window, bg="#071624")
+            titlebar.pack(fill="x", padx=4, pady=4)
+            tk.Label(titlebar, text="JARVIS CAMERA  /  ZOOM",
+                     bg="#071624", fg=CYAN,
+                     font=("Segoe UI", 9, "bold")).pack(side="left", padx=8)
+            tk.Button(titlebar, text="MINIMIZE",
+                      command=self._close_camera_fullscreen,
+                      bg="#103249", fg=CYAN, relief="flat",
+                      padx=10, pady=5, font=("Segoe UI", 8, "bold"),
+                      cursor="hand2").pack(side="right")
+
+            preview = tk.Label(window, text="Loading camera photo...",
+                               bg="#020912", fg=MUTED,
+                               font=("Segoe UI", 10, "bold"))
+            preview.pack(fill="both", expand=True)
+            source_path = self.camera_capture_path if (
+                getattr(self, "camera_capture_path", None)
+                and self.camera_capture_path.is_file()
+            ) else self.camera_preview_path
+            if source_path.is_file():
+                try:
+                    preview.update_idletasks()
+                    width = max(preview.winfo_width(), 320)
+                    height = max(preview.winfo_height(), 240)
+                    with Image.open(source_path) as source:
+                        image = ImageOps.fit(source.convert("RGB"), (width, height),
+                                             method=Image.Resampling.LANCZOS)
+                    self.camera_fullscreen_image = ImageTk.PhotoImage(image)
+                    preview.configure(image=self.camera_fullscreen_image, text="")
+                except (OSError, ValueError, tk.TclError):
+                    preview.configure(text="Camera photo unavailable")
+            else:
+                preview.configure(text="No camera photo available")
+            if hasattr(self, "hologram_status") and self.hologram_status.winfo_exists():
+                self.hologram_status.config(text="CAMERA ZOOM  /  PHOTO", fg=CYAN)
+            self._set_activity("Camera stopped and photo zoomed over the Hologram area.")
+
     def _close_camera_fullscreen(self):
             if self.camera_fullscreen_poll_id:
                 self.root.after_cancel(self.camera_fullscreen_poll_id)

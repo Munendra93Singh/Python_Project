@@ -2333,5 +2333,1235 @@
     "timestamp": "2026-12-20T19:09:38",
     "role": "jarvis",
     "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:10:08",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:10:38",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:11:09",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:11:39",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:12:21",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:12:51",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:13:21",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:13:51",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:14:21",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:16:45",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T19:17:00",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T19:17:02",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:17:06",
+    "role": "user",
+    "message": "open D drive"
+  },
+  {
+    "timestamp": "2026-12-20T19:17:06",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:17:11",
+    "role": "user",
+    "message": "open D drive"
+  },
+  {
+    "timestamp": "2026-12-20T19:17:11",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:17:15",
+    "role": "user",
+    "message": "Open C Drive"
+  },
+  {
+    "timestamp": "2026-12-20T19:17:15",
+    "role": "jarvis",
+    "message": "Boss, C drive open."
+  },
+  {
+    "timestamp": "2026-12-20T19:17:29",
+    "role": "user",
+    "message": "increase volume"
+  },
+  {
+    "timestamp": "2026-12-20T19:17:29",
+    "role": "jarvis",
+    "message": "Volume badha diya, Sir. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:17:34",
+    "role": "user",
+    "message": "decrease volume"
+  },
+  {
+    "timestamp": "2026-12-20T19:17:34",
+    "role": "jarvis",
+    "message": "Volume kam kar diya, Sir. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:17:38",
+    "role": "user",
+    "message": "value 70%"
+  },
+  {
+    "timestamp": "2026-12-20T19:17:38",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:17:40",
+    "role": "user",
+    "message": "20%"
+  },
+  {
+    "timestamp": "2026-12-20T19:17:40",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:17:42",
+    "role": "user",
+    "message": "increase volume"
+  },
+  {
+    "timestamp": "2026-12-20T19:17:42",
+    "role": "jarvis",
+    "message": "Volume badha diya, Sir. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:17:49",
+    "role": "user",
+    "message": "volume 100%"
+  },
+  {
+    "timestamp": "2026-12-20T19:17:49",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:17:57",
+    "role": "user",
+    "message": "open YouTube"
+  },
+  {
+    "timestamp": "2026-12-20T19:17:57",
+    "role": "jarvis",
+    "message": "Boss, Youtube open."
+  },
+  {
+    "timestamp": "2026-12-20T19:18:07",
+    "role": "user",
+    "message": "play"
+  },
+  {
+    "timestamp": "2026-12-20T19:18:07",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:18:09",
+    "role": "user",
+    "message": "video"
+  },
+  {
+    "timestamp": "2026-12-20T19:18:09",
+    "role": "jarvis",
+    "message": "Call mode video par set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:18:14",
+    "role": "user",
+    "message": "play first video"
+  },
+  {
+    "timestamp": "2026-12-20T19:18:14",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:18:19",
+    "role": "user",
+    "message": "play song Gabbar Singh"
+  },
+  {
+    "timestamp": "2026-12-20T19:18:19",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:18:49",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:19:19",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:19:49",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:20:19",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:20:49",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:22:08",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:22:38",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:23:56",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T19:24:12",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T19:24:13",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:24:22",
+    "role": "user",
+    "message": "open YouTube"
+  },
+  {
+    "timestamp": "2026-12-20T19:24:22",
+    "role": "jarvis",
+    "message": "Boss, Youtube open."
+  },
+  {
+    "timestamp": "2026-12-20T19:24:29",
+    "role": "user",
+    "message": "play song"
+  },
+  {
+    "timestamp": "2026-12-20T19:24:31",
+    "role": "jarvis",
+    "message": "Playing YouTube result for song. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:24:40",
+    "role": "user",
+    "message": "20% 20%"
+  },
+  {
+    "timestamp": "2026-12-20T19:24:40",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:24:43",
+    "role": "user",
+    "message": "volume 20%"
+  },
+  {
+    "timestamp": "2026-12-20T19:24:43",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:24:50",
+    "role": "user",
+    "message": "volume"
+  },
+  {
+    "timestamp": "2026-12-20T19:24:50",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:24:57",
+    "role": "user",
+    "message": "volume 20%"
+  },
+  {
+    "timestamp": "2026-12-20T19:24:57",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:25:01",
+    "role": "user",
+    "message": "volume 10%"
+  },
+  {
+    "timestamp": "2026-12-20T19:25:01",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:25:08",
+    "role": "user",
+    "message": "10%"
+  },
+  {
+    "timestamp": "2026-12-20T19:25:08",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:25:12",
+    "role": "user",
+    "message": "hi Jarvis volume 10%"
+  },
+  {
+    "timestamp": "2026-12-20T19:25:12",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T19:25:12",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:25:14",
+    "role": "user",
+    "message": "close YouTube"
+  },
+  {
+    "timestamp": "2026-12-20T19:25:15",
+    "role": "jarvis",
+    "message": "I asked Windows to close youtube. If it has unsaved work, its save prompt will appear. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:25:18",
+    "role": "user",
+    "message": "volume 10%"
+  },
+  {
+    "timestamp": "2026-12-20T19:25:18",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:25:23",
+    "role": "user",
+    "message": "open YouTube"
+  },
+  {
+    "timestamp": "2026-12-20T19:25:23",
+    "role": "jarvis",
+    "message": "Boss, Youtube open."
+  },
+  {
+    "timestamp": "2026-12-20T19:25:29",
+    "role": "user",
+    "message": "play new song"
+  },
+  {
+    "timestamp": "2026-12-20T19:25:30",
+    "role": "jarvis",
+    "message": "Playing YouTube result for latest trending new songs. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:26:12",
+    "role": "user",
+    "message": "hey Jarvis YouTube close"
+  },
+  {
+    "timestamp": "2026-12-20T19:26:12",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T19:26:12",
+    "role": "jarvis",
+    "message": "I asked Windows to close youtube. If it has unsaved work, its save prompt will appear. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:26:42",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:27:12",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:27:42",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:28:12",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:28:42",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:29:29",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:29:57",
+    "role": "user",
+    "message": "volume 10% 10%"
+  },
+  {
+    "timestamp": "2026-12-20T19:29:57",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:30:02",
+    "role": "user",
+    "message": "volume increase"
+  },
+  {
+    "timestamp": "2026-12-20T19:30:02",
+    "role": "jarvis",
+    "message": "Volume badha diya, Sir. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:30:06",
+    "role": "user",
+    "message": "increase"
+  },
+  {
+    "timestamp": "2026-12-20T19:30:06",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:30:14",
+    "role": "user",
+    "message": "volume 80%"
+  },
+  {
+    "timestamp": "2026-12-20T19:30:14",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:33:37",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T19:34:06",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:34:36",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:35:09",
+    "role": "user",
+    "message": "hi Jarvis camera off"
+  },
+  {
+    "timestamp": "2026-12-20T19:35:09",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T19:35:10",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:35:39",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:37:20",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:38:17",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:38:51",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T19:39:10",
+    "role": "user",
+    "message": "hi Jarvis"
+  },
+  {
+    "timestamp": "2026-12-20T19:39:10",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T19:39:10",
+    "role": "user",
+    "message": "hi Jarvis"
+  },
+  {
+    "timestamp": "2026-12-20T19:39:10",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T19:40:01",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T19:40:23",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T19:40:25",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:40:29",
+    "role": "user",
+    "message": "play song"
+  },
+  {
+    "timestamp": "2026-12-20T19:40:29",
+    "role": "jarvis",
+    "message": "Please open YouTube first. Then say Play a song or Play Song Name. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:40:38",
+    "role": "user",
+    "message": "play song in my PC"
+  },
+  {
+    "timestamp": "2026-12-20T19:40:38",
+    "role": "jarvis",
+    "message": "Please open YouTube first. Then say Play a song or Play Song Name. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:40:43",
+    "role": "user",
+    "message": "open YouTube"
+  },
+  {
+    "timestamp": "2026-12-20T19:40:43",
+    "role": "jarvis",
+    "message": "Boss, Youtube open."
+  },
+  {
+    "timestamp": "2026-12-20T19:40:53",
+    "role": "user",
+    "message": "volume 50%"
+  },
+  {
+    "timestamp": "2026-12-20T19:40:53",
+    "role": "jarvis",
+    "message": "Volume 50 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:41:00",
+    "role": "user",
+    "message": "volume 50%"
+  },
+  {
+    "timestamp": "2026-12-20T19:41:01",
+    "role": "jarvis",
+    "message": "Volume 50 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:41:06",
+    "role": "user",
+    "message": "close YouTube"
+  },
+  {
+    "timestamp": "2026-12-20T19:41:06",
+    "role": "jarvis",
+    "message": "I asked Windows to close youtube. If it has unsaved work, its save prompt will appear. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:41:11",
+    "role": "user",
+    "message": "volume 50%"
+  },
+  {
+    "timestamp": "2026-12-20T19:41:11",
+    "role": "jarvis",
+    "message": "Volume 50 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:41:16",
+    "role": "user",
+    "message": "volume 80%"
+  },
+  {
+    "timestamp": "2026-12-20T19:41:16",
+    "role": "jarvis",
+    "message": "Volume 80 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:41:19",
+    "role": "user",
+    "message": "volume 100%"
+  },
+  {
+    "timestamp": "2026-12-20T19:41:19",
+    "role": "jarvis",
+    "message": "Volume 100 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:41:24",
+    "role": "user",
+    "message": "open YouTube"
+  },
+  {
+    "timestamp": "2026-12-20T19:41:24",
+    "role": "jarvis",
+    "message": "Boss, Youtube open."
+  },
+  {
+    "timestamp": "2026-12-20T19:41:32",
+    "role": "user",
+    "message": "play new song"
+  },
+  {
+    "timestamp": "2026-12-20T19:41:33",
+    "role": "jarvis",
+    "message": "Playing YouTube result for latest trending new songs. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:41:40",
+    "role": "user",
+    "message": "volume 20%"
+  },
+  {
+    "timestamp": "2026-12-20T19:41:40",
+    "role": "jarvis",
+    "message": "Volume 20 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:41:44",
+    "role": "jarvis",
+    "message": "Volume 20 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:41:47",
+    "role": "user",
+    "message": "volume 20%"
+  },
+  {
+    "timestamp": "2026-12-20T19:41:48",
+    "role": "jarvis",
+    "message": "Volume 20 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:41:52",
+    "role": "user",
+    "message": "volume 10%"
+  },
+  {
+    "timestamp": "2026-12-20T19:41:52",
+    "role": "jarvis",
+    "message": "Volume 10 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:41:56",
+    "role": "user",
+    "message": "volume 5%"
+  },
+  {
+    "timestamp": "2026-12-20T19:41:56",
+    "role": "jarvis",
+    "message": "Volume 5 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:42:00",
+    "role": "user",
+    "message": "volume 2%"
+  },
+  {
+    "timestamp": "2026-12-20T19:42:00",
+    "role": "jarvis",
+    "message": "Volume 2 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:42:06",
+    "role": "user",
+    "message": "volume zero"
+  },
+  {
+    "timestamp": "2026-12-20T19:42:06",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:42:10",
+    "role": "user",
+    "message": "volume"
+  },
+  {
+    "timestamp": "2026-12-20T19:42:10",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:42:13",
+    "role": "user",
+    "message": "volume 100%"
+  },
+  {
+    "timestamp": "2026-12-20T19:42:13",
+    "role": "jarvis",
+    "message": "Volume 100 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:42:22",
+    "role": "user",
+    "message": "close YouTube"
+  },
+  {
+    "timestamp": "2026-12-20T19:42:22",
+    "role": "jarvis",
+    "message": "I asked Windows to close youtube. If it has unsaved work, its save prompt will appear. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:42:57",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:43:27",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:43:57",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:45:58",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T19:46:29",
+    "role": "user",
+    "message": "hi Jarvis camera off"
+  },
+  {
+    "timestamp": "2026-12-20T19:46:29",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T19:46:32",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:46:39",
+    "role": "user",
+    "message": "play song in my PC"
+  },
+  {
+    "timestamp": "2026-12-20T19:46:39",
+    "role": "jarvis",
+    "message": "Please open YouTube first. Then say Play a song or Play Song Name. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:46:49",
+    "role": "user",
+    "message": "volume"
+  },
+  {
+    "timestamp": "2026-12-20T19:46:49",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:46:54",
+    "role": "user",
+    "message": "volume 10%"
+  },
+  {
+    "timestamp": "2026-12-20T19:46:54",
+    "role": "jarvis",
+    "message": "Volume 10 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:47:31",
+    "role": "user",
+    "message": "hey Jarvis volume 50%"
+  },
+  {
+    "timestamp": "2026-12-20T19:47:31",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T19:47:32",
+    "role": "jarvis",
+    "message": "Volume 50 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:47:37",
+    "role": "user",
+    "message": "volume 100%"
+  },
+  {
+    "timestamp": "2026-12-20T19:47:37",
+    "role": "jarvis",
+    "message": "Volume 100 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:47:42",
+    "role": "user",
+    "message": "play song"
+  },
+  {
+    "timestamp": "2026-12-20T19:47:42",
+    "role": "jarvis",
+    "message": "Please open YouTube first. Then say Play a song or Play Song Name. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:47:55",
+    "role": "user",
+    "message": "volume 10%"
+  },
+  {
+    "timestamp": "2026-12-20T19:47:55",
+    "role": "jarvis",
+    "message": "Volume 10 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:47:59",
+    "role": "user",
+    "message": "volume 20%"
+  },
+  {
+    "timestamp": "2026-12-20T19:48:00",
+    "role": "jarvis",
+    "message": "Volume 20 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:48:04",
+    "role": "user",
+    "message": "volume 50%"
+  },
+  {
+    "timestamp": "2026-12-20T19:48:04",
+    "role": "jarvis",
+    "message": "Volume 50 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:48:09",
+    "role": "user",
+    "message": "volume 100%"
+  },
+  {
+    "timestamp": "2026-12-20T19:48:09",
+    "role": "jarvis",
+    "message": "Volume 100 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:48:14",
+    "role": "user",
+    "message": "10%"
+  },
+  {
+    "timestamp": "2026-12-20T19:48:14",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:48:21",
+    "role": "user",
+    "message": "open YouTube"
+  },
+  {
+    "timestamp": "2026-12-20T19:48:21",
+    "role": "jarvis",
+    "message": "Boss, Youtube open."
+  },
+  {
+    "timestamp": "2026-12-20T19:48:30",
+    "role": "user",
+    "message": "play new song volume 50%"
+  },
+  {
+    "timestamp": "2026-12-20T19:48:30",
+    "role": "jarvis",
+    "message": "Volume 50 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:48:37",
+    "role": "user",
+    "message": "play new song"
+  },
+  {
+    "timestamp": "2026-12-20T19:48:38",
+    "role": "jarvis",
+    "message": "Playing YouTube result for latest trending new songs. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:48:44",
+    "role": "user",
+    "message": "volume 10%"
+  },
+  {
+    "timestamp": "2026-12-20T19:48:45",
+    "role": "jarvis",
+    "message": "Volume 10 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:48:48",
+    "role": "user",
+    "message": "volume 50%"
+  },
+  {
+    "timestamp": "2026-12-20T19:48:48",
+    "role": "jarvis",
+    "message": "Volume 50 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:49:18",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:49:29",
+    "role": "user",
+    "message": "play song"
+  },
+  {
+    "timestamp": "2026-12-20T19:49:30",
+    "role": "jarvis",
+    "message": "Playing YouTube result for song. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:49:40",
+    "role": "user",
+    "message": "cross song"
+  },
+  {
+    "timestamp": "2026-12-20T19:49:40",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:49:43",
+    "role": "user",
+    "message": "close song"
+  },
+  {
+    "timestamp": "2026-12-20T19:49:43",
+    "role": "jarvis",
+    "message": "Song band kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:49:54",
+    "role": "user",
+    "message": "Itna Achcha kam kar diya"
+  },
+  {
+    "timestamp": "2026-12-20T19:49:54",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:50:06",
+    "role": "user",
+    "message": "open YouTube"
+  },
+  {
+    "timestamp": "2026-12-20T19:50:06",
+    "role": "jarvis",
+    "message": "Boss, Youtube open."
+  },
+  {
+    "timestamp": "2026-12-20T19:50:13",
+    "role": "user",
+    "message": "play new song"
+  },
+  {
+    "timestamp": "2026-12-20T19:50:14",
+    "role": "jarvis",
+    "message": "Playing YouTube result for latest trending new songs. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:50:20",
+    "role": "user",
+    "message": "volume 10%"
+  },
+  {
+    "timestamp": "2026-12-20T19:50:20",
+    "role": "jarvis",
+    "message": "Volume 10 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:50:23",
+    "role": "user",
+    "message": "volume 100%"
+  },
+  {
+    "timestamp": "2026-12-20T19:50:24",
+    "role": "jarvis",
+    "message": "Volume 100 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:50:29",
+    "role": "user",
+    "message": "volume 10%"
+  },
+  {
+    "timestamp": "2026-12-20T19:50:29",
+    "role": "jarvis",
+    "message": "Volume 10 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:50:36",
+    "role": "user",
+    "message": "close song"
+  },
+  {
+    "timestamp": "2026-12-20T19:50:36",
+    "role": "jarvis",
+    "message": "Song band kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:50:40",
+    "role": "user",
+    "message": "open YouTube"
+  },
+  {
+    "timestamp": "2026-12-20T19:50:40",
+    "role": "jarvis",
+    "message": "Boss, Youtube open."
+  },
+  {
+    "timestamp": "2026-12-20T19:50:46",
+    "role": "user",
+    "message": "play new song"
+  },
+  {
+    "timestamp": "2026-12-20T19:50:48",
+    "role": "jarvis",
+    "message": "Playing YouTube result for latest trending new songs. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:50:58",
+    "role": "user",
+    "message": "volume 50%"
+  },
+  {
+    "timestamp": "2026-12-20T19:50:58",
+    "role": "jarvis",
+    "message": "Volume 50 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:51:05",
+    "role": "user",
+    "message": "volume 80%"
+  },
+  {
+    "timestamp": "2026-12-20T19:51:05",
+    "role": "jarvis",
+    "message": "Volume 80 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:51:11",
+    "role": "user",
+    "message": "volume 1%"
+  },
+  {
+    "timestamp": "2026-12-20T19:51:11",
+    "role": "jarvis",
+    "message": "Volume 1 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:51:18",
+    "role": "user",
+    "message": "new song"
+  },
+  {
+    "timestamp": "2026-12-20T19:51:18",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:51:24",
+    "role": "user",
+    "message": "close song"
+  },
+  {
+    "timestamp": "2026-12-20T19:51:24",
+    "role": "jarvis",
+    "message": "Song band kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:52:09",
+    "role": "user",
+    "message": "hi Jarvis"
+  },
+  {
+    "timestamp": "2026-12-20T19:52:09",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T19:52:13",
+    "role": "user",
+    "message": "open YouTube"
+  },
+  {
+    "timestamp": "2026-12-20T19:52:13",
+    "role": "jarvis",
+    "message": "Boss, Youtube open."
+  },
+  {
+    "timestamp": "2026-12-20T19:52:18",
+    "role": "user",
+    "message": "play new song"
+  },
+  {
+    "timestamp": "2026-12-20T19:52:19",
+    "role": "jarvis",
+    "message": "Playing YouTube result for latest trending new songs. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:53:11",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:53:20",
+    "role": "user",
+    "message": "volume 10%"
+  },
+  {
+    "timestamp": "2026-12-20T19:53:21",
+    "role": "jarvis",
+    "message": "Volume 10 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:53:24",
+    "role": "user",
+    "message": "volume 20%"
+  },
+  {
+    "timestamp": "2026-12-20T19:53:24",
+    "role": "jarvis",
+    "message": "Volume 20 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:53:30",
+    "role": "user",
+    "message": "volume 50%"
+  },
+  {
+    "timestamp": "2026-12-20T19:53:30",
+    "role": "jarvis",
+    "message": "Volume 50 percent set kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:53:34",
+    "role": "user",
+    "message": "open WhatsApp"
+  },
+  {
+    "timestamp": "2026-12-20T19:53:35",
+    "role": "jarvis",
+    "message": "Boss, WhatsApp open."
+  },
+  {
+    "timestamp": "2026-12-20T19:53:45",
+    "role": "user",
+    "message": "close WhatsApp"
+  },
+  {
+    "timestamp": "2026-12-20T19:53:45",
+    "role": "jarvis",
+    "message": "I asked Windows to close whatsapp. If it has unsaved work, its save prompt will appear. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:53:49",
+    "role": "user",
+    "message": "volume 10% again"
+  },
+  {
+    "timestamp": "2026-12-20T19:53:49",
+    "role": "jarvis",
+    "message": "Volume 10 percent set kar diya, Boss. If you need anything, let me know."
   }
 ]

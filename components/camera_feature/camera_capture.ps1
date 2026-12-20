@@ -44,6 +44,7 @@ try {
     Wait-WinRtAction ($capture.InitializeAsync($settings))
 
     $jpeg = [Windows.Media.MediaProperties.ImageEncodingProperties, Windows.Media.MediaProperties, ContentType = WindowsRuntime]::CreateJpeg()
+    try { $jpeg.Width = 640; $jpeg.Height = 480 } catch { }
     $timer = [System.Diagnostics.Stopwatch]::StartNew()
     [System.IO.File]::WriteAllText($StatusPath, 'running')
 
