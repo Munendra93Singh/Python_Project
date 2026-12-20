@@ -1048,12 +1048,17 @@ import urllib.request
 import webbrowser
 from pathlib import Path
 
+try:
+    import pythoncom
+except ImportError:
+    pythoncom = None
+
 import pyttsx3
 import speech_recognition as sr
 import numpy as np
 import sounddevice as sd
 
-from system_info import snapshot
+from components.system.system_info import snapshot
 
 try:
     import wikipedia
@@ -1093,6 +1098,7 @@ class JarvisAssistant:
         self.emit = emit
         self.commands = queue.Queue()
         self.stop_event = threading.Event()
+        self.microphone_muted = False
         self.user_name = None
         self.last_opened_app = None
         self.pending_agent_call = None
@@ -1110,16 +1116,20 @@ class JarvisAssistant:
         self.worker.start()
         self.listener = None
 
+    def set_microphone_muted(self, muted):
+        self.microphone_muted = bool(muted)
+
     def _command_worker(self):
         engine = None
+        com_initialized = False
         try:
-            engine = pyttsx3.init("sapi5")
-            voices = engine.getProperty("voices")
-            if voices:
-                engine.setProperty("voice", voices[0].id)
-            engine.setProperty("rate", 175)
+            if pythoncom is not None:
+                pythoncom.CoInitialize()
+                com_initialized = True
+            engine = self._initialize_tts_engine()
         except Exception as exc:
             self.emit(("error", f"Text-to-speech could not start: {exc}"))
+            self._log_tts_error("initialization", exc)
 
         while not self.stop_event.is_set():
             try:
@@ -1133,17 +1143,48 @@ class JarvisAssistant:
             finally:
                 if finished:
                     finished.set()
+        if com_initialized:
+            pythoncom.CoUninitialize()
+
+    def _initialize_tts_engine(self):
+        engine = pyttsx3.init("sapi5")
+        voices = engine.getProperty("voices")
+        if voices:
+            preferred = next(
+                (voice for voice in voices
+                 if any(name in voice.name.lower() for name in ("zira", "david", "mark"))),
+                voices[0])
+            engine.setProperty("voice", preferred.id)
+        engine.setProperty("rate", 175)
+        engine.setProperty("volume", 1.0)
+        return engine
+
+    def _log_tts_error(self, stage, exc):
+        try:
+            log_path = Path(__file__).with_name("jarvis_tts.log")
+            with log_path.open("a", encoding="utf-8") as log:
+                log.write(f"{datetime.now().isoformat(timespec='seconds')} | {stage} | {exc}\n")
+        except OSError:
+            pass
 
     def _speak(self, engine, text):
         self.emit(("state", "speaking"))
         text = self._address_sir(text)
         self.is_speaking = True
-        if engine is not None:
+        try:
+            if engine is None:
+                engine = self._initialize_tts_engine()
             try:
                 engine.say(text)
                 engine.runAndWait()
             except Exception as exc:
-                self.emit(("error", f"Speech output error: {exc}"))
+                self._log_tts_error("sapi playback", exc)
+                engine = self._initialize_tts_engine()
+                engine.say(text)
+                engine.runAndWait()
+        except Exception as exc:
+            self._log_tts_error("fallback playback", exc)
+            self.emit(("error", f"Speech output error: {exc}"))
         # Ignore speech captured from the speakers while Jarvis was talking.
         self.is_speaking = False
         self.ignore_speech_until = time.monotonic() + 1.5
@@ -1167,6 +1208,76 @@ class JarvisAssistant:
         normalized = normalized.replace("camrea", "camera").replace("camra", "camera")
         normalized = normalized.replace("memeber", "member")
         normalized = re.sub(r"\bonn\b", "on", normalized)
+        normalized = normalized.replace("camera of", "camera off")
+        normalized = normalized.replace("camera offf", "camera off")
+        normalized = normalized.replace("cammera", "camera")
+        normalized = normalized.replace("kamera", "camera")
+        if re.search(
+                r"\b(?:camera|video)\s+(?:on|off|band|chalu|chalu karo|band karo)\b",
+                normalized) or re.search(
+                r"\b(?:turn\s+(?:on|off)\s+(?:the\s+)?camera|"
+                r"open\s+camera|close\s+camera)\b",
+                normalized):
+            camera_on = bool(re.search(
+                r"\b(?:on|chalu|open|turn\s+on)\b", normalized))
+            self.emit(("ui", "start_camera" if camera_on else "stop_camera"))
+            self.emit(("ui", "meeting_camera", camera_on))
+            self.emit(("ui", "set_agent_call_mode",
+                      "video" if camera_on else "audio"))
+            self._say_response(
+                "Meeting camera on kar diya, Boss." if camera_on
+                else "Meeting camera off kar diya, Boss.", engine)
+            return
+        if re.search(r"\b(?:mute|unmute)\b", normalized) and re.search(
+                r"\b(?:mic|microphone)\b", normalized):
+            muted = bool(re.search(r"\bmute\b", normalized))
+            self.emit(("ui", "meeting_mute", muted))
+            self._say_response(
+                "Meeting microphone muted, Boss." if muted
+                else "Meeting microphone unmuted, Boss.", engine)
+            return
+        if re.fullmatch(
+                r"(?:please\s+)?(?:open|show|launch|display)\s+(?:the\s+)?"
+                r"(?:calendar|calender|meeting calendar|meetings and calendar|"
+                r"meeting|meetings)",
+                normalized):
+            self.active_workspace_module = "Meetings & Calendar"
+            self.awaiting_workspace_item = False
+            self.workspace_voice_draft = ""
+            self.emit(("ui", "open_workspace", "Meetings & Calendar"))
+            self._say_response("Opening Meetings and Calendar, Boss.", engine)
+            return
+        if re.fullmatch(
+                r"(?:please\s+)?(?:close|hide|dismiss|exit)\s+(?:the\s+)?"
+                r"(?:calendar|calender|meeting calendar|meetings and calendar|"
+                r"meeting|meetings)",
+                normalized):
+            self.emit(("ui", "close_workspace", "Meetings & Calendar"))
+            self._say_response("Closing Meetings and Calendar, Boss.", engine)
+            return
+        if normalized == "__unmute__":
+            self.set_microphone_muted(False)
+            self.emit(("ui", "set_voice_muted", False))
+            self._say_response("Microphone unmuted. Main sun raha hoon.", engine)
+            return
+        if self._matches(normalized, (
+                "mute", "mute microphone", "mute mic", "microphone mute",
+                "mute voice", "turn off microphone", "turn off mic",
+                "jarvis mute", "jarvis mute microphone",
+                "jarvis mic band karo", "mic band karo", "microphone band karo")):
+            self.set_microphone_muted(True)
+            self.emit(("ui", "set_voice_muted", True))
+            self._say_response("Microphone muted. Say Hey Jarvis unmute to turn it back on.", engine)
+            return
+        if self._matches(normalized, (
+                "unmute", "unmute microphone", "unmute mic", "microphone unmute",
+                "turn on microphone", "turn on mic", "mic on", "microphone on",
+                "jarvis unmute", "jarvis unmute microphone",
+                "mic chalu karo", "microphone chalu karo")):
+            self.set_microphone_muted(False)
+            self.emit(("ui", "set_voice_muted", False))
+            self._say_response("Microphone unmuted. Main sun raha hoon.", engine)
+            return
         if normalized == "__startup_greeting__":
             hour = datetime.now().hour
             if 5 <= hour < 12:
@@ -1224,6 +1335,83 @@ class JarvisAssistant:
                 self.emit(("ui", "open_workspace", module))
                 self._say_response(f"Opening {module}, Boss.", engine)
                 return
+
+        if re.fullmatch(
+                r"(?:please\s+)?(?:view|show|open)\s+(?:the\s+)?"
+                r"(?:meeting|meeting details|project review|team standup meeting)",
+                normalized) or normalized in (
+                    "view", "meeting details", "show meeting details",
+                    "open meeting details", "view meeting"):
+            meeting_title = "Team Standup Meeting"
+            if "project review" in normalized:
+                meeting_title = "Project Review"
+            elif "client discussion" in normalized:
+                meeting_title = "Client Discussion"
+            elif "sprint planning" in normalized:
+                meeting_title = "Sprint Planning"
+            self.emit(("ui", "open_meeting_details", meeting_title))
+            self._say_response(f"Opening {meeting_title} details, Boss.", engine)
+            return
+
+        if re.fullmatch(
+                r"(?:please\s+)?(?:close|hide|exit)\s+(?:the\s+)?"
+                r"(?:meeting details|meeting detail window|meeting window)",
+                normalized):
+            self.emit(("ui", "close_meeting_details"))
+            self._say_response("Meeting details window band kar di, Boss.", engine)
+            return
+
+        if re.fullmatch(
+                r"(?:please\s+)?(?:join|start|open)\s+(?:the\s+)?meeting",
+                normalized):
+            self.emit(("ui", "join_meeting"))
+            self._say_response("Joining the meeting in Microsoft Teams, Boss.", engine)
+            return
+        if re.fullmatch(
+                r"(?:please\s+)?(?:cancel|leave|end|close)\s+(?:the\s+)?meeting",
+                normalized):
+            self.emit(("ui", "cancel_meeting"))
+            self._say_response("Meeting cancelled, Boss.", engine)
+            return
+        if re.fullmatch(
+                r"(?:please\s+)?(?:mute|mic mute|microphone mute|mute microphone)",
+                normalized):
+            self.emit(("ui", "meeting_mute", True))
+            self._say_response("Meeting microphone muted, Boss.", engine)
+            return
+        if re.fullmatch(
+                r"(?:please\s+)?(?:unmute|mic unmute|microphone unmute|unmute microphone)",
+                normalized):
+            self.emit(("ui", "meeting_mute", False))
+            self._say_response("Meeting microphone unmuted, Boss.", engine)
+            return
+        if re.fullmatch(
+                r"(?:please\s+)?(?:turn\s+(?:on|off)\s+(?:the\s+)?camera|camera\s+(?:on|off)|"
+                r"camera\s+(?:chalu|band)\s*(?:karo)?|open camera|close camera)",
+                normalized):
+            camera_on = not re.search(r"\b(off|band|close)\b", normalized)
+            self.emit(("ui", "meeting_camera", camera_on))
+            self._say_response(
+                "Meeting camera on kar diya, Boss." if camera_on
+                else "Meeting camera off kar diya, Boss.", engine)
+            return
+
+        if re.fullmatch(
+                r"(?:please\s+)?(?:copy|copy the)\s+(?:meeting\s+)?(?:link|teams link)",
+                normalized):
+            self.emit(("ui", "copy_meeting_link"))
+            self._say_response("Meeting link copied to clipboard, Boss.", engine)
+            return
+
+        if re.fullmatch(
+                r"(?:please\s+)?(?:show|go to|open)\s+(?:the\s+)?"
+                r"(?:next|previous|privious)\s+(?:month|calendar month)",
+                normalized):
+            offset = -1 if re.search(r"\b(?:previous|privious)\b", normalized) else 1
+            self.emit(("ui", "move_meeting_calendar", offset))
+            month_word = "previous" if offset < 0 else "next"
+            self._say_response(f"Showing {month_word} month, Boss.", engine)
+            return
 
         if self.awaiting_workspace_item and self.active_workspace_module:
             current = self.active_workspace_module
@@ -1290,16 +1478,47 @@ class JarvisAssistant:
             return
         workspace_close = re.fullmatch(
             r"(?:please\s+)?(?:close|hide|dismiss)\s+(?:the\s+)?"
-            r"(?:task|tasks|project|projects|performance|analytics|calendar|callender|"
+            r"(?:task|tasks|task management|project|projects|project tracking|performance|analytics|performance analytics|calendar|callender|meetings & calendar|"
             r"meeting|meetings|notification|notifications|alert|alerts|tools|skills|"
             r"timesheet|time sheet|profile)", normalized)
-        if workspace_close and self.active_workspace_module:
-            module = self.active_workspace_module
+        if workspace_close:
+            close_nouns = {
+                "task": "Task Management", "tasks": "Task Management",
+                "task management": "Task Management",
+                "project": "Project Tracking", "projects": "Project Tracking",
+                "project tracking": "Project Tracking",
+                "performance": "Performance Analytics",
+                "analytics": "Performance Analytics",
+                "performance analytics": "Performance Analytics",
+                "calendar": "Meetings & Calendar",
+                "callender": "Meetings & Calendar",
+                "meeting": "Meetings & Calendar",
+                "meetings": "Meetings & Calendar",
+                "meetings and calendar": "Meetings & Calendar",
+                "notification": "Alerts & Notifications",
+                "notifications": "Alerts & Notifications",
+                "alert": "Alerts & Notifications",
+                "alerts": "Alerts & Notifications",
+                "tool": "Tools & Skills", "tools": "Tools & Skills",
+                "skills": "Tools & Skills", "tools and skills": "Tools & Skills",
+                "timesheet": "Timesheet", "time sheet": "Timesheet",
+                "profile": "Profile",
+            }
+            close_target = re.sub(
+                r"^(?:please\s+)?(?:close|hide|dismiss)\s+(?:the\s+)?",
+                "", normalized).strip()
+            module = close_nouns.get(close_target)
+            if not module:
+                module = getattr(self, "active_workspace_module", None)
+            if not module:
+                return
             self.emit(("ui", "close_workspace", module))
             self._say_response(f"Closing {module}, Boss.", engine)
             return
         task_open = re.fullmatch(r"(?:please\s+)?(?:open|show|display|launch)\s+(?:the\s+)?tasks?", normalized)
-        task_close = re.fullmatch(r"(?:please\s+)?(?:close|hide|dismiss)\s+(?:the\s+)?tasks?", normalized)
+        task_close = re.fullmatch(
+            r"(?:please\s+)?(?:close|hide|dismiss)\s+(?:the\s+)?"
+            r"(?:tasks?|task\s+management)", normalized)
         if task_close:
             self.emit(("ui", "close_task_window"))
             self._say_response("Task window band kar di, Boss.", engine)
@@ -1388,24 +1607,16 @@ class JarvisAssistant:
             employee_name = re.sub(r"\s+(?:please|now)$", "", employee_name).strip()
             if employee_name and employee_name not in {"the", "a", "someone"}:
                 explicit_mode = call_command.group(1) or call_command.group(3)
-                self.pending_agent_call = None
-                if self.active_agent_call_name:
-                    active = self.active_agent_call_name
-                    if active.casefold() == employee_name.casefold():
-                        self.emit(("ui", "focus_agent_call", active))
-                        self._say_response(f"You are already in a call with {active}, Boss.", engine)
-                    else:
-                        self._say_response(
-                            f"The call with {active} is still active. End it before calling {employee_name}, Boss.",
-                            engine)
-                    return
-                self.active_agent_call_name = employee_name
-                self.emit(("ui", "start_agent_call", employee_name, mode))
+                self.pending_agent_call = employee_name
+                self.emit(("ui", "prepare_agent_call", employee_name))
                 if explicit_mode:
-                    self._say_response(f"Starting a demo {mode} call with {employee_name}, Boss.", engine)
+                    self._say_response(
+                        f"{employee_name} selected. Agents window open hai. Say Call {mode.title()}.",
+                        engine)
                 else:
                     self._say_response(
-                        f"Calling {employee_name} on audio. Say camera on for video, Boss.", engine)
+                        f"{employee_name} selected. Agents window open hai. Say Call Audio or Call Video.",
+                        engine)
                 return
         if self._matches(normalized, ("display new member", "display member",
                                       "show member", "member list",
@@ -1416,6 +1627,29 @@ class JarvisAssistant:
                                       "new member dikhao", "show recent camera photos")):
             self.emit(("ui", "member_gallery"))
             self._say_response("Opening the recent photos saved from Windows Camera, Boss.", engine)
+            return
+        if self._matches(normalized, (
+                "camera full", "camera full screen", "open camera full",
+                "camera fullscreen", "camera ai core", "camera ai core cover",
+                "camera jarvis core", "camera bada karo", "camera maximum",
+                "camera hologram maximum", "camera hologram full",
+                "camera screen", "camera screen hologram",
+                "camera view screen", "camera view", "camera full scree",
+                "camera full screen please", "camera maximum",
+                "camera maimum", "camera maximam")):
+            self.emit(("ui", "camera_fullscreen"))
+            self._say_response("Camera Hologram area cover kar raha hoon, Boss.", engine)
+            return
+        if self._matches(normalized, (
+                "camera minimize", "minimize camera", "camera chhota karo",
+                "camera wapas", "close camera fullscreen",
+                "close camera full", "camera hide", "hide camera",
+                "camera minimum", "camera hologram minimum",
+                "camera hologram minimize", "minimize fullscreen",
+                "minimize camera", "minimize fullscreen camera",
+                "minimize full screen", "camera minimim")):
+            self.emit(("ui", "camera_minimize"))
+            self._say_response("Camera Hologram se hide hokar sidebar mein wapas aa gayi, Boss.", engine)
             return
         if self._matches(normalized, ("close member photo", "close member photos",
                                       "close members photo", "close members photos",
@@ -2114,6 +2348,23 @@ class JarvisAssistant:
                 if heard_jarvis or time.monotonic() < self.ignore_speech_until:
                     continue
                 self.last_activity = time.monotonic()
+
+                if self.microphone_muted:
+                    muted_query = query.lower().strip()
+                    if re.search(
+                            r"\b(?:unmute|un mute|microphone\s+on|mic\s+on|"
+                            r"turn\s+on\s+(?:the\s+)?(?:microphone|mic)|"
+                            r"(?:mic|microphone)\s+(?:chalu|chaloo|on))\b",
+                            muted_query):
+                        self.emit(("message", "you", heard_query))
+                        self.set_microphone_muted(False)
+                        self.emit(("ui", "set_voice_muted", False))
+                        finished = threading.Event()
+                        self.commands.put(("__unmute__", finished))
+                        while not finished.wait(0.1):
+                            if self.stop_event.is_set():
+                                return
+                    continue
 
                 # Always answer an explicit wake phrase, including when it has
                 # an immediate command after it.

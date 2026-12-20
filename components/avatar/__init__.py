@@ -1,0 +1,1 @@
+"""Hologram avatar component."""

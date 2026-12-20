@@ -1,0 +1,2332 @@
+[
+  {
+    "timestamp": "2026-12-20T16:30:24",
+    "role": "jarvis",
+    "message": "Good afternoon, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T16:30:44",
+    "role": "user",
+    "message": "Jarvis"
+  },
+  {
+    "timestamp": "2026-12-20T16:30:44",
+    "role": "jarvis",
+    "message": "Good afternoon, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T16:30:46",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T16:30:47",
+    "role": "jarvis",
+    "message": "Camera off kar raha hoon, Boss. Jarvis baaki kaam karta rahega. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:30:50",
+    "role": "user",
+    "message": "Mac mute"
+  },
+  {
+    "timestamp": "2026-12-20T16:30:50",
+    "role": "jarvis",
+    "message": "Microphone muted. Say Hey Jarvis unmute to turn it back on. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T16:31:07",
+    "role": "user",
+    "message": "Mac mute"
+  },
+  {
+    "timestamp": "2026-12-20T16:31:07",
+    "role": "jarvis",
+    "message": "Microphone unmuted. Main sun raha hoon. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T16:31:18",
+    "role": "user",
+    "message": "hey Jarvis"
+  },
+  {
+    "timestamp": "2026-12-20T16:31:18",
+    "role": "jarvis",
+    "message": "Good afternoon, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T16:31:24",
+    "role": "user",
+    "message": "camera on"
+  },
+  {
+    "timestamp": "2026-12-20T16:31:24",
+    "role": "jarvis",
+    "message": "Jarvis camera is starting. It will save a photo after 30 seconds, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:31:29",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T16:31:30",
+    "role": "jarvis",
+    "message": "Camera off kar raha hoon, Boss. Jarvis baaki kaam karta rahega. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:31:34",
+    "role": "user",
+    "message": "Mike mute"
+  },
+  {
+    "timestamp": "2026-12-20T16:31:34",
+    "role": "jarvis",
+    "message": "Microphone muted. Say Hey Jarvis unmute to turn it back on. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T16:31:59",
+    "role": "user",
+    "message": "Mike mute"
+  },
+  {
+    "timestamp": "2026-12-20T16:31:59",
+    "role": "jarvis",
+    "message": "Microphone unmuted. Main sun raha hoon. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T16:32:35",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:33:05",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:33:35",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:34:05",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:34:53",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:35:09",
+    "role": "jarvis",
+    "message": "Good afternoon, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T16:35:21",
+    "role": "user",
+    "message": "Jarvis camera off"
+  },
+  {
+    "timestamp": "2026-12-20T16:35:21",
+    "role": "jarvis",
+    "message": "Good afternoon, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T16:35:22",
+    "role": "jarvis",
+    "message": "Camera off kar raha hoon, Boss. Jarvis baaki kaam karta rahega. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:35:51",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:36:19",
+    "role": "user",
+    "message": "Mike mute"
+  },
+  {
+    "timestamp": "2026-12-20T16:36:19",
+    "role": "jarvis",
+    "message": "Microphone muted. Say Hey Jarvis unmute to turn it back on. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T16:36:49",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:40:23",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:42:57",
+    "role": "jarvis",
+    "message": "Good afternoon, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T16:43:26",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:43:56",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:44:26",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:44:51",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T16:44:52",
+    "role": "jarvis",
+    "message": "Camera off kar raha hoon, Boss. Jarvis baaki kaam karta rahega. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:45:21",
+    "role": "jarvis",
+    "message": "Good afternoon, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T16:45:50",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:46:20",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:46:50",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:47:24",
+    "role": "jarvis",
+    "message": "Good afternoon, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T16:47:40",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T16:47:41",
+    "role": "jarvis",
+    "message": "Camera off kar raha hoon, Boss. Jarvis baaki kaam karta rahega. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:47:47",
+    "role": "user",
+    "message": "open performance analyst"
+  },
+  {
+    "timestamp": "2026-12-20T16:47:47",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:47:54",
+    "role": "user",
+    "message": "open project tracking"
+  },
+  {
+    "timestamp": "2026-12-20T16:47:54",
+    "role": "jarvis",
+    "message": "Opening Project Tracking, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:48:03",
+    "role": "user",
+    "message": "Kahin na ho ho ho ho"
+  },
+  {
+    "timestamp": "2026-12-20T16:48:03",
+    "role": "jarvis",
+    "message": "Hello. I am online and listening. You can ask me a question or tell me your name. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T16:49:04",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:49:34",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:50:49",
+    "role": "jarvis",
+    "message": "Good afternoon, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T16:52:17",
+    "role": "jarvis",
+    "message": "Good afternoon, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T16:52:46",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:57:22",
+    "role": "jarvis",
+    "message": "Good afternoon, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T16:57:58",
+    "role": "user",
+    "message": "Rose meeting"
+  },
+  {
+    "timestamp": "2026-12-20T16:57:58",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:58:02",
+    "role": "user",
+    "message": "close calendar"
+  },
+  {
+    "timestamp": "2026-12-20T16:58:02",
+    "role": "jarvis",
+    "message": "Closing Meetings & Calendar, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:58:05",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T16:58:07",
+    "role": "jarvis",
+    "message": "Camera off kar raha hoon, Boss. Jarvis baaki kaam karta rahega. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:58:21",
+    "role": "user",
+    "message": "bol raha hun kya Karega Shaadi Karke"
+  },
+  {
+    "timestamp": "2026-12-20T16:58:21",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:58:27",
+    "role": "user",
+    "message": "Kuchh Ho"
+  },
+  {
+    "timestamp": "2026-12-20T16:58:27",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:59:06",
+    "role": "user",
+    "message": "hello Jarvis"
+  },
+  {
+    "timestamp": "2026-12-20T16:59:06",
+    "role": "jarvis",
+    "message": "Good afternoon, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T16:59:18",
+    "role": "user",
+    "message": "camera on"
+  },
+  {
+    "timestamp": "2026-12-20T16:59:18",
+    "role": "jarvis",
+    "message": "Jarvis camera is starting. It will save a photo after 30 seconds, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:59:24",
+    "role": "user",
+    "message": "open calendar"
+  },
+  {
+    "timestamp": "2026-12-20T16:59:24",
+    "role": "jarvis",
+    "message": "Opening Meetings & Calendar, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T16:59:54",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:00:24",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:00:54",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:01:24",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:01:54",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:02:05",
+    "role": "user",
+    "message": "make mute"
+  },
+  {
+    "timestamp": "2026-12-20T17:02:05",
+    "role": "jarvis",
+    "message": "Microphone muted. Say Hey Jarvis unmute to turn it back on. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T17:02:35",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:05:52",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T17:06:21",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:06:51",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:07:21",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:07:51",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:08:21",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:08:51",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:09:21",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:09:51",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T17:09:52",
+    "role": "jarvis",
+    "message": "Camera off kar raha hoon, Boss. Jarvis baaki kaam karta rahega. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:10:21",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:10:51",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:11:28",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T17:11:57",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:12:28",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:12:58",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:13:28",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:13:58",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:14:16",
+    "role": "user",
+    "message": "camera open"
+  },
+  {
+    "timestamp": "2026-12-20T17:14:16",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:14:21",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T17:14:21",
+    "role": "jarvis",
+    "message": "Camera off kar raha hoon, Boss. Jarvis baaki kaam karta rahega. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:14:51",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:15:29",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T17:17:13",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T17:17:28",
+    "role": "user",
+    "message": "play Haider 20 camera off"
+  },
+  {
+    "timestamp": "2026-12-20T17:17:30",
+    "role": "jarvis",
+    "message": "Camera off kar raha hoon, Boss. Jarvis baaki kaam karta rahega. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:17:35",
+    "role": "user",
+    "message": "open calender"
+  },
+  {
+    "timestamp": "2026-12-20T17:17:35",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:17:48",
+    "role": "user",
+    "message": "open project tracking"
+  },
+  {
+    "timestamp": "2026-12-20T17:17:48",
+    "role": "jarvis",
+    "message": "Opening Project Tracking, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:17:54",
+    "role": "user",
+    "message": "open calender"
+  },
+  {
+    "timestamp": "2026-12-20T17:17:54",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:18:25",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:18:54",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:19:25",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:19:55",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:20:25",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:21:03",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:21:33",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:22:21",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:22:51",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:23:21",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:23:40",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T17:23:50",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T17:23:50",
+    "role": "jarvis",
+    "message": "Camera off kar raha hoon, Boss. Jarvis baaki kaam karta rahega. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:23:57",
+    "role": "user",
+    "message": "Jarvis camera off"
+  },
+  {
+    "timestamp": "2026-12-20T17:23:57",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T17:23:57",
+    "role": "user",
+    "message": "hey Jarvis camera off"
+  },
+  {
+    "timestamp": "2026-12-20T17:23:57",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T17:23:57",
+    "role": "jarvis",
+    "message": "Camera off kar raha hoon, Boss. Jarvis baaki kaam karta rahega. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:23:58",
+    "role": "jarvis",
+    "message": "Camera off kar raha hoon, Boss. Jarvis baaki kaam karta rahega. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:24:27",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:24:27",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:24:57",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:25:56",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:26:26",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:26:56",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:27:13",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T17:27:42",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:28:12",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T17:28:12",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:28:20",
+    "role": "user",
+    "message": "close"
+  },
+  {
+    "timestamp": "2026-12-20T17:28:20",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:28:24",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T17:28:24",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:28:29",
+    "role": "user",
+    "message": "close calendar"
+  },
+  {
+    "timestamp": "2026-12-20T17:28:29",
+    "role": "jarvis",
+    "message": "Closing Meetings and Calendar, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:28:35",
+    "role": "user",
+    "message": "hey Jarvis camera off"
+  },
+  {
+    "timestamp": "2026-12-20T17:28:35",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T17:28:35",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:28:44",
+    "role": "user",
+    "message": "camera on"
+  },
+  {
+    "timestamp": "2026-12-20T17:28:44",
+    "role": "jarvis",
+    "message": "Meeting camera on kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:28:52",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T17:28:52",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:29:26",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T17:29:48",
+    "role": "user",
+    "message": "open agents"
+  },
+  {
+    "timestamp": "2026-12-20T17:29:48",
+    "role": "jarvis",
+    "message": "Opening the agent and employee call dashboard, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:29:52",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T17:29:52",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:30:06",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T17:30:35",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:30:43",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T17:30:43",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:31:13",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:32:43",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T17:33:09",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T17:33:09",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:33:21",
+    "role": "user",
+    "message": "camera on"
+  },
+  {
+    "timestamp": "2026-12-20T17:33:21",
+    "role": "jarvis",
+    "message": "Meeting camera on kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:33:26",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T17:33:26",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:34:29",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T17:34:46",
+    "role": "user",
+    "message": "Jarvis camera off"
+  },
+  {
+    "timestamp": "2026-12-20T17:34:46",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T17:34:46",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:34:54",
+    "role": "user",
+    "message": "camera on"
+  },
+  {
+    "timestamp": "2026-12-20T17:34:54",
+    "role": "jarvis",
+    "message": "Meeting camera on kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:38:13",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T17:38:42",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:39:00",
+    "role": "user",
+    "message": "hey Jarvis camera off"
+  },
+  {
+    "timestamp": "2026-12-20T17:39:00",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T17:39:01",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:39:07",
+    "role": "user",
+    "message": "open calender"
+  },
+  {
+    "timestamp": "2026-12-20T17:39:07",
+    "role": "jarvis",
+    "message": "Opening Meetings and Calendar, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:39:14",
+    "role": "user",
+    "message": "open"
+  },
+  {
+    "timestamp": "2026-12-20T17:39:14",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:39:44",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:40:14",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:40:29",
+    "role": "user",
+    "message": "close calendar"
+  },
+  {
+    "timestamp": "2026-12-20T17:40:29",
+    "role": "jarvis",
+    "message": "Closing Meetings and Calendar, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:40:36",
+    "role": "user",
+    "message": "close meeting"
+  },
+  {
+    "timestamp": "2026-12-20T17:40:36",
+    "role": "jarvis",
+    "message": "Closing Meetings and Calendar, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:40:39",
+    "role": "user",
+    "message": "close meeting"
+  },
+  {
+    "timestamp": "2026-12-20T17:40:39",
+    "role": "jarvis",
+    "message": "Closing Meetings and Calendar, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:41:09",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:41:39",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:42:09",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:42:39",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:43:09",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:43:39",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:44:14",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:44:44",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:47:20",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T17:47:39",
+    "role": "user",
+    "message": "hey Jarvis camera off"
+  },
+  {
+    "timestamp": "2026-12-20T17:47:39",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T17:47:41",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:48:09",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:48:39",
+    "role": "user",
+    "message": "close agent"
+  },
+  {
+    "timestamp": "2026-12-20T17:48:39",
+    "role": "jarvis",
+    "message": "Agent window band kar di, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:48:43",
+    "role": "user",
+    "message": "open Task Management"
+  },
+  {
+    "timestamp": "2026-12-20T17:48:43",
+    "role": "jarvis",
+    "message": "Opening Task Management, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:48:50",
+    "role": "user",
+    "message": "close Task Management"
+  },
+  {
+    "timestamp": "2026-12-20T17:48:50",
+    "role": "jarvis",
+    "message": "Closing Task Management, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:48:56",
+    "role": "user",
+    "message": "Cruise project tracking"
+  },
+  {
+    "timestamp": "2026-12-20T17:48:56",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:48:59",
+    "role": "user",
+    "message": "close project"
+  },
+  {
+    "timestamp": "2026-12-20T17:48:59",
+    "role": "jarvis",
+    "message": "Closing Project Tracking, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:49:03",
+    "role": "user",
+    "message": "close performance"
+  },
+  {
+    "timestamp": "2026-12-20T17:49:03",
+    "role": "jarvis",
+    "message": "Closing Performance Analytics, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:49:06",
+    "role": "user",
+    "message": "close calendar"
+  },
+  {
+    "timestamp": "2026-12-20T17:49:06",
+    "role": "jarvis",
+    "message": "Closing Meetings and Calendar, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:49:18",
+    "role": "user",
+    "message": "Mike mute"
+  },
+  {
+    "timestamp": "2026-12-20T17:49:18",
+    "role": "jarvis",
+    "message": "Microphone muted. Say Hey Jarvis unmute to turn it back on. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T17:50:03",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T17:50:21",
+    "role": "user",
+    "message": "calendar"
+  },
+  {
+    "timestamp": "2026-12-20T17:50:21",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:50:26",
+    "role": "user",
+    "message": "close calendar"
+  },
+  {
+    "timestamp": "2026-12-20T17:50:26",
+    "role": "jarvis",
+    "message": "Closing Meetings and Calendar, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:50:29",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T17:50:30",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:50:37",
+    "role": "user",
+    "message": "Ab Main Kya Karun Kuchh samajh Nahin a Raha Mujhe"
+  },
+  {
+    "timestamp": "2026-12-20T17:50:37",
+    "role": "jarvis",
+    "message": "Hello. I am online and listening. You can ask me a question or tell me your name. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T17:50:57",
+    "role": "user",
+    "message": "Jarvis"
+  },
+  {
+    "timestamp": "2026-12-20T17:50:57",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T17:51:01",
+    "role": "user",
+    "message": "Jarvis minimum"
+  },
+  {
+    "timestamp": "2026-12-20T17:51:01",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T17:51:01",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:51:05",
+    "role": "user",
+    "message": "Jarvis minimise"
+  },
+  {
+    "timestamp": "2026-12-20T17:51:05",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T17:51:05",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:57:49",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T17:58:18",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T17:58:55",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T17:59:24",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:03:15",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T18:03:43",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:03:50",
+    "role": "user",
+    "message": "agent"
+  },
+  {
+    "timestamp": "2026-12-20T18:03:50",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:03:55",
+    "role": "user",
+    "message": "Jarvis open agent"
+  },
+  {
+    "timestamp": "2026-12-20T18:03:55",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T18:03:55",
+    "role": "jarvis",
+    "message": "Opening the agent and employee call dashboard, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:04:01",
+    "role": "user",
+    "message": "call munendra"
+  },
+  {
+    "timestamp": "2026-12-20T18:05:23",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T18:05:56",
+    "role": "user",
+    "message": "hey Jarvis camera off"
+  },
+  {
+    "timestamp": "2026-12-20T18:05:56",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T18:05:58",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:06:05",
+    "role": "user",
+    "message": "agent"
+  },
+  {
+    "timestamp": "2026-12-20T18:06:05",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:06:10",
+    "role": "user",
+    "message": "open agent"
+  },
+  {
+    "timestamp": "2026-12-20T18:06:10",
+    "role": "jarvis",
+    "message": "Opening the agent and employee call dashboard, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:06:14",
+    "role": "user",
+    "message": "close agent"
+  },
+  {
+    "timestamp": "2026-12-20T18:06:14",
+    "role": "jarvis",
+    "message": "Agent window band kar di, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:06:19",
+    "role": "user",
+    "message": "open Task Management"
+  },
+  {
+    "timestamp": "2026-12-20T18:06:20",
+    "role": "jarvis",
+    "message": "Opening Task Management, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:06:24",
+    "role": "user",
+    "message": "close Task Management"
+  },
+  {
+    "timestamp": "2026-12-20T18:06:27",
+    "role": "user",
+    "message": "open Task Management"
+  },
+  {
+    "timestamp": "2026-12-20T18:06:28",
+    "role": "jarvis",
+    "message": "Opening Task Management, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:06:31",
+    "role": "user",
+    "message": "close Task Management"
+  },
+  {
+    "timestamp": "2026-12-20T18:06:32",
+    "role": "jarvis",
+    "message": "Closing Task Management, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:06:37",
+    "role": "user",
+    "message": "open agent"
+  },
+  {
+    "timestamp": "2026-12-20T18:06:37",
+    "role": "jarvis",
+    "message": "Opening the agent and employee call dashboard, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:06:40",
+    "role": "user",
+    "message": "call munindra"
+  },
+  {
+    "timestamp": "2026-12-20T18:06:40",
+    "role": "jarvis",
+    "message": "Calling munindra on audio. Say camera on for video, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:06:44",
+    "role": "user",
+    "message": "camera on"
+  },
+  {
+    "timestamp": "2026-12-20T18:06:44",
+    "role": "jarvis",
+    "message": "Meeting camera on kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:06:48",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T18:06:48",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:06:52",
+    "role": "user",
+    "message": "call disconnect"
+  },
+  {
+    "timestamp": "2026-12-20T18:06:52",
+    "role": "jarvis",
+    "message": "The call with Munendra is still active. End it before calling disconnect, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:06:56",
+    "role": "user",
+    "message": "call disconnect"
+  },
+  {
+    "timestamp": "2026-12-20T18:06:56",
+    "role": "jarvis",
+    "message": "The call with Munendra is still active. End it before calling disconnect, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:07:00",
+    "role": "user",
+    "message": "disconnect call"
+  },
+  {
+    "timestamp": "2026-12-20T18:07:00",
+    "role": "jarvis",
+    "message": "Ending the demo call with Munendra, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:07:08",
+    "role": "user",
+    "message": "close agent"
+  },
+  {
+    "timestamp": "2026-12-20T18:07:08",
+    "role": "jarvis",
+    "message": "Agent window band kar di, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:07:12",
+    "role": "user",
+    "message": "open calender"
+  },
+  {
+    "timestamp": "2026-12-20T18:07:13",
+    "role": "jarvis",
+    "message": "Opening Meetings and Calendar, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:07:17",
+    "role": "user",
+    "message": "open"
+  },
+  {
+    "timestamp": "2026-12-20T18:07:17",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:07:21",
+    "role": "user",
+    "message": "open"
+  },
+  {
+    "timestamp": "2026-12-20T18:07:21",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:07:51",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:08:21",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:08:51",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:09:21",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:10:07",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:10:37",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:11:03",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T18:11:07",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:11:32",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:11:44",
+    "role": "user",
+    "message": "Jarvis camera off"
+  },
+  {
+    "timestamp": "2026-12-20T18:11:44",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T18:11:45",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:11:50",
+    "role": "user",
+    "message": "open task"
+  },
+  {
+    "timestamp": "2026-12-20T18:11:51",
+    "role": "jarvis",
+    "message": "Opening Task Management, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:11:59",
+    "role": "user",
+    "message": "close Task"
+  },
+  {
+    "timestamp": "2026-12-20T18:12:00",
+    "role": "jarvis",
+    "message": "Closing Task Management, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:12:03",
+    "role": "user",
+    "message": "open agent"
+  },
+  {
+    "timestamp": "2026-12-20T18:12:03",
+    "role": "jarvis",
+    "message": "Opening the agent and employee call dashboard, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:12:33",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:13:03",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:13:33",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:14:03",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:14:16",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T18:14:33",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:16:01",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T18:16:16",
+    "role": "user",
+    "message": "hey Jarvis camera off"
+  },
+  {
+    "timestamp": "2026-12-20T18:16:16",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T18:16:17",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:16:22",
+    "role": "user",
+    "message": "open calender"
+  },
+  {
+    "timestamp": "2026-12-20T18:16:22",
+    "role": "jarvis",
+    "message": "Opening Meetings and Calendar, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:16:26",
+    "role": "user",
+    "message": "close calendar"
+  },
+  {
+    "timestamp": "2026-12-20T18:16:26",
+    "role": "jarvis",
+    "message": "Closing Meetings and Calendar, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:17:42",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T18:17:52",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T18:17:53",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:17:57",
+    "role": "user",
+    "message": "open agent"
+  },
+  {
+    "timestamp": "2026-12-20T18:17:58",
+    "role": "jarvis",
+    "message": "Opening the agent and employee call dashboard, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:18:02",
+    "role": "user",
+    "message": "open project"
+  },
+  {
+    "timestamp": "2026-12-20T18:18:03",
+    "role": "jarvis",
+    "message": "Opening Project Tracking, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:18:32",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:19:02",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:19:32",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:20:02",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:20:09",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T18:20:40",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:23:06",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T18:23:35",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:24:05",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:25:56",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T18:26:26",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:26:56",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:27:26",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:27:56",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:28:27",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:28:57",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:29:27",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:29:57",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:31:06",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T18:31:21",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T18:31:51",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:32:21",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:32:51",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:33:21",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:33:51",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:34:21",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:34:51",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:35:21",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:37:30",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T18:37:44",
+    "role": "user",
+    "message": "hi Jarvis camera off"
+  },
+  {
+    "timestamp": "2026-12-20T18:37:44",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T18:37:45",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:37:49",
+    "role": "user",
+    "message": "open agent"
+  },
+  {
+    "timestamp": "2026-12-20T18:37:49",
+    "role": "jarvis",
+    "message": "Opening the agent and employee call dashboard, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:37:55",
+    "role": "user",
+    "message": "close agent"
+  },
+  {
+    "timestamp": "2026-12-20T18:37:55",
+    "role": "jarvis",
+    "message": "Agent window band kar di, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:38:00",
+    "role": "user",
+    "message": "open calender"
+  },
+  {
+    "timestamp": "2026-12-20T18:38:00",
+    "role": "jarvis",
+    "message": "Opening Meetings and Calendar, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:38:04",
+    "role": "user",
+    "message": "close calendar"
+  },
+  {
+    "timestamp": "2026-12-20T18:38:04",
+    "role": "jarvis",
+    "message": "Closing Meetings and Calendar, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:38:10",
+    "role": "user",
+    "message": "open YouTube"
+  },
+  {
+    "timestamp": "2026-12-20T18:38:10",
+    "role": "jarvis",
+    "message": "Boss, Youtube open."
+  },
+  {
+    "timestamp": "2026-12-20T18:38:17",
+    "role": "user",
+    "message": "open Gmail"
+  },
+  {
+    "timestamp": "2026-12-20T18:38:17",
+    "role": "jarvis",
+    "message": "Boss, Gmail open."
+  },
+  {
+    "timestamp": "2026-12-20T18:39:04",
+    "role": "user",
+    "message": "hey Jarvis open Wikipedia"
+  },
+  {
+    "timestamp": "2026-12-20T18:39:04",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T18:39:05",
+    "role": "jarvis",
+    "message": "Boss, Wikipedia open."
+  },
+  {
+    "timestamp": "2026-12-20T18:39:09",
+    "role": "user",
+    "message": "close YouTube"
+  },
+  {
+    "timestamp": "2026-12-20T18:39:09",
+    "role": "jarvis",
+    "message": "I couldn't find an open youtube window, Sir. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:39:14",
+    "role": "user",
+    "message": "Jarvis close YouTube"
+  },
+  {
+    "timestamp": "2026-12-20T18:39:14",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T18:39:14",
+    "role": "jarvis",
+    "message": "I couldn't find an open youtube window, Sir. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:39:20",
+    "role": "user",
+    "message": "hey Jarvis close Wikipedia"
+  },
+  {
+    "timestamp": "2026-12-20T18:39:20",
+    "role": "jarvis",
+    "message": "Good evening, Sir. I am Jarvis. How can I help you?"
+  },
+  {
+    "timestamp": "2026-12-20T18:39:20",
+    "role": "jarvis",
+    "message": "I asked Windows to close wikipedia. If it has unsaved work, its save prompt will appear. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T18:39:50",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:40:20",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:40:50",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:41:20",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:41:50",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:42:20",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:42:50",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:44:12",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T18:44:42",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:45:12",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:45:42",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:46:12",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:46:42",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:47:12",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:47:37",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T18:47:40",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:47:44",
+    "role": "user",
+    "message": "night mute"
+  },
+  {
+    "timestamp": "2026-12-20T18:47:44",
+    "role": "jarvis",
+    "message": "Microphone muted. Say Hey Jarvis unmute to turn it back on. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T18:48:14",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:48:44",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:49:14",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:53:43",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T18:53:57",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T18:53:58",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:54:02",
+    "role": "user",
+    "message": "open agent"
+  },
+  {
+    "timestamp": "2026-12-20T18:54:02",
+    "role": "jarvis",
+    "message": "Opening the agent and employee call dashboard, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:54:09",
+    "role": "user",
+    "message": "call munindra"
+  },
+  {
+    "timestamp": "2026-12-20T18:54:09",
+    "role": "jarvis",
+    "message": "Calling munindra on audio. Say camera on for video, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:54:16",
+    "role": "user",
+    "message": "call disconnect"
+  },
+  {
+    "timestamp": "2026-12-20T18:54:16",
+    "role": "jarvis",
+    "message": "The call with Munendra is still active. End it before calling disconnect, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:54:20",
+    "role": "user",
+    "message": "disconnect call"
+  },
+  {
+    "timestamp": "2026-12-20T18:54:20",
+    "role": "jarvis",
+    "message": "Ending the demo call with Munendra, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:54:25",
+    "role": "user",
+    "message": "Cruise agent"
+  },
+  {
+    "timestamp": "2026-12-20T18:54:25",
+    "role": "jarvis",
+    "message": "I didn't recognize that command yet, Boss. Try asking for the time, system information, or say an app name with open or close. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:54:29",
+    "role": "user",
+    "message": "close agent"
+  },
+  {
+    "timestamp": "2026-12-20T18:54:29",
+    "role": "jarvis",
+    "message": "Agent window band kar di, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:54:33",
+    "role": "user",
+    "message": "call munindra"
+  },
+  {
+    "timestamp": "2026-12-20T18:54:34",
+    "role": "jarvis",
+    "message": "Calling munindra on audio. Say camera on for video, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:55:01",
+    "role": "user",
+    "message": "call disconnect"
+  },
+  {
+    "timestamp": "2026-12-20T18:55:01",
+    "role": "jarvis",
+    "message": "The call with Munendra is still active. End it before calling disconnect, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:55:05",
+    "role": "user",
+    "message": "disconnect call"
+  },
+  {
+    "timestamp": "2026-12-20T18:55:06",
+    "role": "jarvis",
+    "message": "Ending the demo call with Munendra, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:55:11",
+    "role": "user",
+    "message": "close agent"
+  },
+  {
+    "timestamp": "2026-12-20T18:55:11",
+    "role": "jarvis",
+    "message": "Agent window band kar di, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:55:41",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:56:11",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:56:41",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:57:11",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:57:41",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:58:11",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:58:41",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T18:59:11",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:00:57",
+    "role": "jarvis",
+    "message": "Good evening, Boss"
+  },
+  {
+    "timestamp": "2026-12-20T19:01:05",
+    "role": "user",
+    "message": "camera off"
+  },
+  {
+    "timestamp": "2026-12-20T19:01:06",
+    "role": "jarvis",
+    "message": "Meeting camera off kar diya, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:01:09",
+    "role": "user",
+    "message": "call munindra"
+  },
+  {
+    "timestamp": "2026-12-20T19:01:10",
+    "role": "jarvis",
+    "message": "munindra selected. Agents window open hai. Say Call Audio or Call Video. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:01:27",
+    "role": "user",
+    "message": "close agent"
+  },
+  {
+    "timestamp": "2026-12-20T19:01:27",
+    "role": "jarvis",
+    "message": "Agent window band kar di, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:01:32",
+    "role": "user",
+    "message": "call Rahul"
+  },
+  {
+    "timestamp": "2026-12-20T19:01:32",
+    "role": "jarvis",
+    "message": "rahul selected. Agents window open hai. Say Call Audio or Call Video. If you need anything, let me know, Sir."
+  },
+  {
+    "timestamp": "2026-12-20T19:01:38",
+    "role": "user",
+    "message": "close agent"
+  },
+  {
+    "timestamp": "2026-12-20T19:01:38",
+    "role": "jarvis",
+    "message": "Agent window band kar di, Boss. If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:02:08",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:02:38",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:03:08",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:03:38",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:04:08",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:04:38",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:05:08",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:05:38",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:06:08",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:06:38",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:07:08",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:07:38",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:08:08",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:08:38",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  },
+  {
+    "timestamp": "2026-12-20T19:09:08",
+    "role": "jarvis",
+    "message": "Boss, how can I help you? If you need anything, let me know."
+  }
+]
