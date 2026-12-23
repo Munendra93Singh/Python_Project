@@ -58,7 +58,6 @@ class TaskWindowsMixin:
 
     def _build_task_management_window(self, window):
             window.configure(bg="#06101c")
-            window.title("J.A.R.V.I.S. | Task Management")
 
             header = tk.Frame(window, bg="#0a1a2b", highlightbackground="#1a3b50",
                               highlightthickness=1)
@@ -317,16 +316,17 @@ class TaskWindowsMixin:
             self._refresh_task_management()
 
     def _show_task_calendar(self, date_entry):
-            popup = getattr(self, "_task_calendar_popup", None)
-            if popup and popup.winfo_exists():
-                popup.destroy()
+            existing = getattr(self, "_task_calendar_popup", None)
+            if existing and existing.winfo_exists():
+                self.window_manager.close(existing)
 
-            popup = tk.Toplevel(date_entry.winfo_toplevel())
-            self._task_calendar_popup = popup
-            popup.overrideredirect(True)
-            popup.configure(bg="#10243a", highlightbackground="#25d8f2",
-                            highlightthickness=1)
-            popup.transient(date_entry.winfo_toplevel())
+            handle = self.window_manager.open(
+                "Task Date Picker", title="Select Task Date",
+                width=310, height=350, min_width=280, min_height=300,
+                on_close=self._task_calendar_closed)
+            self._task_calendar_popup = handle
+            popup = handle.content
+            popup.configure(bg="#10243a")
 
             month_value = [datetime.now().year, datetime.now().month]
 
@@ -384,14 +384,12 @@ class TaskWindowsMixin:
                 date_entry.delete(0, "end")
                 date_entry.insert(
                     0, f"{day:02d}/{month_value[1]:02d}/{month_value[0]}")
-                popup.destroy()
+                self.window_manager.close(handle)
 
             render_calendar()
-            date_entry.update_idletasks()
-            x = date_entry.winfo_rootx()
-            y = date_entry.winfo_rooty() + date_entry.winfo_height()
-            popup.update_idletasks()
-            popup.geometry(f"+{x}+{y}")
+
+    def _task_calendar_closed(self):
+            self._task_calendar_popup = None
 
     def _due_task_count(self):
             today = datetime.now().date()

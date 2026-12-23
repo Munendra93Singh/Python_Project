@@ -28,40 +28,12 @@ class WorkspaceWindowsMixin:
                 existing.focus_force()
                 return
 
-            window = tk.Toplevel(self.root)
-            self.workspace_windows[module] = window
-            window.withdraw()
-            window.title(f"J.A.R.V.I.S. | {module}")
-            # Match the Agent Tracker overlay: occupy the right-side workspace area
-            # above the JARVIS Core, rather than opening a small centered dialog.
-            self.root.update_idletasks()
-            screen_width = window.winfo_screenwidth()
-            screen_height = window.winfo_screenheight()
-            root_x = self.root.winfo_rootx()
-            root_y = self.root.winfo_rooty()
-            left = root_x + min(400, max(300, self.root.winfo_width() // 3))
-            left = max(0, min(left, max(0, screen_width - 862)))
-            top = min(root_y + 82, max(0, screen_height - 612))
-            width = min(self.root.winfo_width() - (left - root_x) - 12,
-                        screen_width - left - 12)
-            height = min(self.root.winfo_height() - 100, screen_height - top - 12)
-            width = max(850, width)
-            height = max(600, height)
-            if module == "Task Management":
-                left = root_x + min(400, max(300, self.root.winfo_width() // 3))
-                left = max(0, min(left, max(0, screen_width - 862)))
-                top = min(root_y + 82, max(0, screen_height - 612))
-                width = min(self.root.winfo_width() - (left - root_x) - 12,
-                            screen_width - left - 12)
-                height = min(self.root.winfo_height() - 100, screen_height - top - 12)
-                width = max(850, width)
-                height = max(600, height)
-            window.geometry(f"{width}x{height}+{left}+{top}")
-            window.minsize(850, 600)
-            window.configure(bg=BG)
-            window.transient(self.root)
-            window.protocol("WM_DELETE_WINDOW", lambda name=module: self._close_workspace_window(name))
-            window.after_idle(lambda: (window.deiconify(), window.lift(), window.focus_force()))
+            handle = self.window_manager.open(
+                module, title=f"J.A.R.V.I.S. | {module}",
+                width=940, height=650, min_width=600, min_height=360,
+                on_close=lambda name=module: self._workspace_window_closed(name))
+            self.workspace_windows[module] = handle
+            window = handle.content
 
             if module == "Task Management":
                 self._build_task_management_window(window)
@@ -288,6 +260,14 @@ class WorkspaceWindowsMixin:
     def _close_workspace_window(self, module):
             window = self.workspace_windows.get(module)
             if window and window.winfo_exists():
-                window.destroy()
+                self.window_manager.close(window)
+            else:
+                self._workspace_window_closed(module)
+
+    def _workspace_window_closed(self, module):
             self.workspace_windows.pop(module, None)
             self.workspace_widgets.pop(module, None)
+            if module == "Task Management":
+                date_picker = self.window_manager.windows.get("Task Date Picker")
+                if date_picker:
+                    self.window_manager.close(date_picker)

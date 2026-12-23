@@ -22,7 +22,6 @@ from .meeting_data import month_weeks, shift_month
 class CalendarWindowsMixin:
     def _build_meetings_calendar_window(self, window):
             window.configure(bg="#eef3f8")
-            window.title("J.A.R.V.I.S. | Meetings & Calendar")
 
             header = tk.Frame(window, bg="#f8fbff", height=72)
             header.pack(fill="x")

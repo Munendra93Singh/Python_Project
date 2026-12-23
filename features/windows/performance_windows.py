@@ -20,7 +20,6 @@ from components.theme.ui_theme import *
 class PerformanceWindowsMixin:
     def _build_performance_analytics_window(self, window):
             window.configure(bg="#06101c")
-            window.title("J.A.R.V.I.S. | Performance Analytics")
 
             header = tk.Frame(window, bg="#06101c")
             header.pack(fill="x", padx=10, pady=(7, 6))

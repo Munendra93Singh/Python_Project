@@ -38,13 +38,12 @@ class ConversationWindowsMixin:
                 self.conversation_window.lift()
                 self.conversation_window.focus_force()
                 return
-            window = tk.Toplevel(self.root)
-            window.withdraw()
-            window.title("Jarvis Conversation History")
-            window.geometry("760x620")
-            window.configure(bg=BG)
-            window.transient(self.root)
-            window.after_idle(lambda: (window.deiconify(), window.lift(), window.focus_force()))
+            handle = self.window_manager.open(
+                "Conversation History", title="Jarvis Conversation History",
+                width=760, height=620, min_width=420, min_height=300,
+                on_close=self._conversation_window_closed)
+            self.conversation_window = handle
+            window = handle.content
             header = tk.Frame(window, bg=PANEL, highlightbackground=EDGE, highlightthickness=1)
             header.pack(fill="x", padx=10, pady=10)
             tk.Label(header, text="CONVERSATION HISTORY", bg=PANEL, fg=CYAN,
@@ -61,9 +60,12 @@ class ConversationWindowsMixin:
                            font=("Consolas", 10), yscrollcommand=scroll.set, wrap="word")
             text.pack(side="left", fill="both", expand=True)
             scroll.config(command=text.yview)
-            self.conversation_window = window
             self.conversation_text = text
             self._refresh_conversation_window()
+
+    def _conversation_window_closed(self):
+            self.conversation_window = None
+            self.conversation_text = None
 
     def _refresh_conversation_window(self):
             if not self.conversation_text:

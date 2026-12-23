@@ -24,46 +24,17 @@ class MeetingWindowsMixin:
             if existing and existing.winfo_exists():
                 existing.lift()
                 existing.focus_force()
-                existing.attributes("-topmost", True)
-                calendar_window = self.workspace_windows.get("Meetings & Calendar")
-                if calendar_window and calendar_window.winfo_exists():
-                    calendar_window.update_idletasks()
-                    existing.geometry(
-                        f"{max(850, calendar_window.winfo_width())}x"
-                        f"{max(600, calendar_window.winfo_height())}+"
-                        f"{calendar_window.winfo_rootx()}+"
-                        f"{max(0, calendar_window.winfo_rooty() - 18)}")
-                    if calendar_window.winfo_viewable():
-                        calendar_window.withdraw()
                 return
 
             details = MEETING_DETAILS.get(
                 meeting_title, MEETING_DETAILS["Team Standup Meeting"])
-            window = tk.Toplevel(self.root)
-            self.meeting_details_window = window
-            window.withdraw()
-            window.title(f"JARVIS - {meeting_title}")
+            handle = self.window_manager.open(
+                "Meeting Details", title=f"JARVIS - {meeting_title}",
+                width=920, height=600, min_width=620, min_height=420,
+                on_close=self._meeting_details_window_closed)
+            self.meeting_details_window = handle
+            window = handle.content
             window.configure(bg="#eef3f8")
-            window.attributes("-topmost", True)
-            calendar_window = self.workspace_windows.get("Meetings & Calendar")
-            if calendar_window and calendar_window.winfo_exists():
-                calendar_window.update_idletasks()
-                calendar_width = max(850, calendar_window.winfo_width())
-                calendar_height = max(600, calendar_window.winfo_height())
-                calendar_x = calendar_window.winfo_rootx()
-                calendar_y = calendar_window.winfo_rooty()
-                calendar_window.withdraw()
-                window.geometry(
-                    f"{calendar_width}x{calendar_height}+{calendar_x}+"
-                    f"{max(0, calendar_y - 18)}")
-                window.minsize(850, 600)
-            else:
-                window.geometry("920x600")
-                window.minsize(850, 600)
-            window.transient(self.root)
-            window.after_idle(lambda: (window.deiconify(), window.lift(), window.focus_force()))
-            window.protocol("WM_DELETE_WINDOW",
-                            lambda: self._close_meeting_details_window())
 
             header = tk.Frame(window, bg="#f8fbff")
             header.pack(fill="x")
@@ -252,7 +223,11 @@ class MeetingWindowsMixin:
     def _close_meeting_details_window(self):
             details_window = getattr(self, "meeting_details_window", None)
             if details_window and details_window.winfo_exists():
-                details_window.destroy()
+                self.window_manager.close(details_window)
+            else:
+                self._meeting_details_window_closed()
+
+    def _meeting_details_window_closed(self):
             self.meeting_details_window = None
             calendar_window = self.workspace_windows.get("Meetings & Calendar")
             if calendar_window and calendar_window.winfo_exists():

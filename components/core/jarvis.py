@@ -68,6 +68,14 @@ from features.windows.task_windows import TaskWindowsMixin
 from features.windows.agents_windows import AgentsWindowsMixin
 from features.windows.workspace_windows import WorkspaceWindowsMixin
 from features.windows.mini_windows import MiniWindowsMixin
+from features.employee_intelligence.employee_window import EmployeeIntelligenceMixin
+from features.employee_intelligence.models import EmployeeIntelligenceError
+from features.face_recognition.face_recognition_view import FaceRecognitionView
+from features.hd_camera.hd_camera_view import HDCameraView
+from features.voice_control import VoiceCommandService
+from features.voice_control.voice_control_window import VoiceControlWindow
+from features.window_manager import MDIWindowManager
+from features.face_recognition.face_auth_window import FaceAuthenticationWindow
 
 #     def __init__(self, root):
 #         self.root = root
@@ -1636,7 +1644,7 @@ from features.windows.mini_windows import MiniWindowsMixin
 
 """JARVIS command-center desktop interface. Run with: python jarvis.py"""
 
-from datetime import datetime
+from datetime import datetime, timedelta
 import calendar
 import ctypes
 import json
@@ -1694,14 +1702,18 @@ from components.theme.ui_theme import (
 )
 
 
-class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWindowsMixin, CalendarWindowsMixin, MeetingWindowsMixin, ProjectWindowsMixin, TaskWindowsMixin, AgentsWindowsMixin, WorkspaceWindowsMixin, MiniWindowsMixin):
+class JarvisWindow(
+        CameraWindowsMixin, ConversationWindowsMixin, PerformanceWindowsMixin,
+        CalendarWindowsMixin, MeetingWindowsMixin, ProjectWindowsMixin,
+        TaskWindowsMixin, AgentsWindowsMixin, WorkspaceWindowsMixin,
+        MiniWindowsMixin, EmployeeIntelligenceMixin):
     def __init__(self, root):
         self.root = root
+        self.root.withdraw()
         self.root.title("J.A.R.V.I.S. | Command Center")
         self.root.geometry("1536x900")
         self.root.minsize(1120, 720)
         self.root.configure(bg=BG)
-        self.root.after_idle(lambda: self.root.state("zoomed"))
         self.events = queue.Queue()
         self.state = "listening"
         self.voice_active = True
@@ -1721,6 +1733,14 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
         self.task_items = []
         self.workspace_windows = {}
         self.workspace_widgets = {}
+        self.voice_control_window = None
+        self.voice_control_panel = None
+        self.face_recognition_window = None
+        self.face_recognition_view = None
+        self.face_recognition_resume_camera = False
+        self.hd_camera_window = None
+        self.hd_camera_view = None
+        self.hd_camera_resume_dashboard_camera = False
         json_dir = PROJECT_ROOT / "assets" / "json"
         json_dir.mkdir(parents=True, exist_ok=True)
         self.workspace_data_path = json_dir / "jarvis_workspace_data.json"
@@ -1745,6 +1765,7 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
         self.camera_deadline = None
         self.camera_capture_path = None
         self.camera_auto_saved = False
+        self.camera_auto_capture_seconds = 0
         self.camera_preview_mtime = 0
         self.camera_preview_image = None
         self.camera_fullscreen_window = None
@@ -1767,9 +1788,7 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
         self._set_theme()
         self._build_layout()
         self.assistant = JarvisAssistant(self.events.put)
-        self.assistant.startup_greeting()
-        self.assistant.start_listening()
-        self.root.after(700, self._start_embedded_camera)
+        self.voice_service = VoiceCommandService(self.assistant)
         self._refresh_local_status()
         self.root.protocol("WM_DELETE_WINDOW", self.close)
         self.root.bind("<Unmap>", self._on_minimize)
@@ -1777,6 +1796,95 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
         self.mini_window = None
         self.root.after(80, self._process_events)
         self._refresh_clock_and_metrics()
+        self.auth_window = FaceAuthenticationWindow(
+            self.root, PROJECT_ROOT, self._on_face_authenticated, self.close,
+            self._on_face_not_matched,
+            employee_details=self._face_employee_details(),
+            on_face_matched=self._on_face_matched,
+            on_face_frame_matched=self._record_face_attendance)
+
+    def _on_face_authenticated(self):
+        auth_window = self.auth_window
+        self.auth_window = None
+        if auth_window:
+            auth_window.close()
+        if self.closed:
+            return
+        self.root.deiconify()
+        self.root.state("zoomed")
+        if getattr(self, "face_attendance_notice", None):
+            self._set_activity(self.face_attendance_notice)
+        self.assistant.startup_greeting()
+        self.voice_service.start_listening()
+
+    def _on_face_not_matched(self):
+        if not self.closed:
+            self.assistant.announce_face_mismatch()
+
+    def _on_face_matched(self):
+        if not self.closed:
+            self.assistant.announce_face_match()
+
+    def _record_face_attendance(self, employee_id, frame):
+        if not employee_id:
+            self.face_attendance_notice = (
+                "Face login succeeded, but attendance was not recorded: "
+                "no employee ID is linked to this face.")
+            return
+        try:
+            service = self._get_employee_service()
+            employee = service.get_employee(employee_id)
+            if not employee.face_consent_at:
+                self.face_attendance_notice = (
+                    f"Face login succeeded, but attendance for {employee_id} "
+                    "was not recorded: face consent is required.")
+                return
+            if not service.has_face_profile(employee_id):
+                self.face_attendance_notice = (
+                    f"Face login succeeded, but attendance for {employee_id} "
+                    "was not recorded: enroll an employee Face ID first.")
+                return
+
+            record = service.current_attendance(employee_id)
+            if record:
+                if not service.face_matches(employee_id, frame):
+                    self.face_attendance_notice = (
+                        f"Face login succeeded, but the open attendance for "
+                        f"{employee_id} belongs to a different face.")
+                    return
+                action = "Attendance already open"
+            else:
+                record = service.check_in(
+                    employee_id, frame=frame, actor="startup-face-recognition")
+                action = "Attendance checked in"
+
+            start = datetime.fromisoformat(record.check_in_at)
+            expected_end = start + timedelta(hours=9)
+            self.face_attendance_notice = (
+                f"{action}: {employee_id} at {start.strftime('%I:%M %p')}; "
+                f"expected end {expected_end.strftime('%I:%M %p')}. "
+                "Checkout remains open until the employee checks out.")
+        except (EmployeeIntelligenceError, OSError, RuntimeError, ValueError) as exc:
+            self.face_attendance_notice = (
+                f"Face login succeeded, but attendance was not recorded: {exc}")
+
+    def _face_employee_details(self):
+        employee = next(
+            (person for person in self.agent_people if person.get("emp_id") == "EMP001"),
+            self.agent_people[0])
+        open_tasks = sum(
+            1 for task in self.task_items
+            if task.get("status", "").casefold() != "done"
+            and (task.get("assignee_emp_id") == employee["emp_id"]
+                 or task.get("assignee", "").casefold() == employee["name"].casefold()))
+        return {
+            "name": "Munendra Singh",
+            "role": "Software Engineer",
+            "employee_id": employee["emp_id"],
+            "department": employee["department"],
+            "status": employee["status"],
+            "open_tasks": open_tasks,
+        }
 
     def _set_theme(self):
         style = ttk.Style()
@@ -1832,11 +1940,13 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
             "Project Tracking": "▥", "Performance Analytics": "▥",
             "Meetings & Calendar": "▦", "Alerts & Notifications": "♢",
             "Tools & Skills": "⚒", "Timesheet": "◷", "Profile": "●",
+            "Employees": "♙",
         }
         self.nav_buttons = []
         for index, item in enumerate(("Command Center", "AI Core", "Agents", "Task Management",
                                       "Project Tracking", "Performance Analytics", "Meetings & Calendar",
-                                      "Alerts & Notifications", "Tools & Skills", "Timesheet", "Profile")):
+                                      "Alerts & Notifications", "Tools & Skills", "Timesheet", "Profile",
+                                      "Employees")):
             label = f"{nav_icons[item]}  {item}"
             if item == "Alerts & Notifications":
                 label = f"{nav_icons[item]}  Alerts & Notifications   3"
@@ -1862,10 +1972,28 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
         self.content.grid_rowconfigure(1, weight=1)
 
         self._build_header()
+        self.workspace_area = tk.Frame(self.content, bg=BG)
+        self.workspace_area.grid(row=1, column=0, sticky="nsew", padx=7, pady=3)
+        self.workspace_area.grid_columnconfigure(0, weight=1)
+        self.workspace_area.grid_rowconfigure(0, weight=1)
+        self.window_manager = MDIWindowManager(
+            self.workspace_area,
+            on_show=self._show_mdi_workspace,
+            on_dashboard=self._show_dashboard_view)
         self._build_dashboard()
         self._build_footer()
         self._ensure_holograms_visible()
 
+    def _show_mdi_workspace(self):
+        dashboard = getattr(self, "dashboard", None)
+        if dashboard and dashboard.winfo_exists():
+            dashboard.grid_remove()
+
+    def _show_dashboard_view(self):
+        dashboard = getattr(self, "dashboard", None)
+        if dashboard and dashboard.winfo_exists():
+            dashboard.grid()
+            dashboard.tkraise()
 
     def _build_local_status(self, parent):
         """Use one bordered panel and match the menu column's height."""
@@ -1957,7 +2085,13 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
         self.internet_value.config(text="Connected" if online else "Offline",
                                    fg=GREEN if online else RED)
 
-    def _start_embedded_camera(self):
+    def _set_dashboard_camera(self, enabled):
+        if enabled:
+            self._start_embedded_camera(auto_capture=False)
+        else:
+            self._stop_embedded_camera()
+
+    def _start_embedded_camera(self, auto_capture=True):
         if self.closed or (self.camera_process and self.camera_process.poll() is None):
             return
         helper = PROJECT_ROOT / "components" / "camera_feature" / "camera_capture.ps1"
@@ -1966,7 +2100,9 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
             self.camera_timer_label.config(text="CAMERA HELPER NOT FOUND", fg=RED)
             return
         try:
-            self.member_photo_dir.mkdir(parents=True, exist_ok=True)
+            self.camera_auto_capture_seconds = 30 if auto_capture else 0
+            if auto_capture:
+                self.member_photo_dir.mkdir(parents=True, exist_ok=True)
             for old_file in (self.camera_status_path, self.camera_preview_path, self.camera_stop_path):
                 try:
                     old_file.unlink()
@@ -1983,7 +2119,8 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
                 "-CapturePath", str(self.camera_capture_path),
                 "-StatusPath", str(self.camera_status_path),
                 "-StopPath", str(self.camera_stop_path),
-                "-AutoCaptureSeconds", "30", "-IntervalMilliseconds", "1800",
+                "-AutoCaptureSeconds", str(self.camera_auto_capture_seconds),
+                "-IntervalMilliseconds", "1800",
             ]
             self.camera_process = subprocess.Popen(
                 command, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL,
@@ -1995,13 +2132,20 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
             self.camera_timer_label.config(text="CAMERA STARTING...", fg=CYAN)
             self.camera_settings_button.pack_forget()
             self.status_badge.config(text="CAMERA STARTING", fg=AMBER)
-            self._set_activity("Camera preview is active. Auto photo in 30 seconds; say Stop Camera to turn it off.")
+            if auto_capture:
+                self._set_activity(
+                    "Camera preview is active. Auto photo in 30 seconds; "
+                    "say Stop Camera to turn it off.")
+            else:
+                self._set_activity(
+                    "Dashboard camera preview is active. No photo is being saved.")
             if self.camera_poll_id:
                 self.root.after_cancel(self.camera_poll_id)
             self._refresh_camera_panel()
         except (OSError, subprocess.SubprocessError) as exc:
             self.camera_process = None
             self.camera_deadline = None
+            self.camera_auto_capture_seconds = 0
             self.camera_live_badge.config(text="CAMERA ERROR", fg=RED)
             self.camera_timer_label.config(text=str(exc)[:30], fg=RED)
             self.camera_preview_label.config(text="Camera could not start", image="")
@@ -2012,6 +2156,7 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
         process = self.camera_process
         self.camera_deadline = None
         self.camera_process = None
+        self.camera_auto_capture_seconds = 0
         if process and process.poll() is None:
             try:
                 self.camera_stop_path.write_text("stop", encoding="utf-8")
@@ -2065,10 +2210,19 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
 
         return_code = process.poll()
         if return_code is None:
-            if status == "running" and self.camera_deadline is None and not self.camera_auto_saved:
-                self.camera_deadline = time.monotonic() + 30
+            if status == "running" and not self.camera_auto_saved:
                 self.camera_live_badge.config(text="CAMERA ON", fg=GREEN)
-                self.status_badge.config(text="CAMERA ON  /  AUTO PHOTO ARMED", fg=GREEN)
+                if self.camera_auto_capture_seconds:
+                    if self.camera_deadline is None:
+                        self.camera_deadline = (
+                            time.monotonic() + self.camera_auto_capture_seconds)
+                    self.status_badge.config(
+                        text="CAMERA ON  /  AUTO PHOTO ARMED", fg=GREEN)
+                else:
+                    self.camera_deadline = None
+                    self.camera_timer_label.config(
+                        text="CAMERA ON  /  VOICE CONTROL", fg=GREEN)
+                    self.status_badge.config(text="CAMERA ON", fg=GREEN)
             if self.camera_deadline is not None:
                 remaining = max(0, int(self.camera_deadline - time.monotonic()))
                 self.camera_timer_label.config(text=f"AUTO PHOTO IN 00:{remaining:02d}")
@@ -2121,10 +2275,13 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
         if hasattr(self, "assistant"):
             self.assistant.set_microphone_muted(muted)
         self.voice_active = not muted
+        voice_panel = getattr(self, "voice_control_panel", None)
+        if voice_panel:
+            voice_panel.set_state("paused" if muted else "listening")
         if muted:
-            self.talk_button.config(text="MICROPHONE MUTED  /  SAY 'HEY JARVIS UNMUTE'")
+            self.talk_button.config(text="VOICE PAUSED  /  SAY 'START LISTENING'")
             self.status_badge.config(text="VOICE STATUS  /  MUTED", fg=AMBER)
-            self._set_activity("Microphone muted - waiting for unmute command")
+            self._set_activity("Voice commands paused - say Start Listening to resume")
         else:
             self.talk_button.config(text="MICROPHONE ACTIVE  /  SAY 'HEY JARVIS'")
             self.status_badge.config(text="VOICE STATUS  /  LISTENING", fg=CYAN)
@@ -2147,12 +2304,17 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
                   bg=PANEL2, fg=CYAN, activebackground="#16374a", activeforeground=CYAN,
                   relief="flat", font=("Segoe UI", 8, "bold"),
                   padx=10, pady=7).grid(row=0, column=3, padx=4)
+        tk.Button(header, text="VOICE CONTROL", command=self._open_voice_control,
+                  bg=PANEL2, fg=CYAN, activebackground="#16374a",
+                  activeforeground=CYAN, relief="flat",
+                  font=("Segoe UI", 8, "bold"),
+                  padx=10, pady=7).grid(row=0, column=4, padx=4)
         tk.Label(header, text="OPERATOR  /  MAHI", bg=PANEL2, fg=TEXT,
-                 font=("Segoe UI", 8, "bold"), padx=10, pady=7).grid(row=0, column=4, padx=(4, 0))
+                 font=("Segoe UI", 8, "bold"), padx=10, pady=7).grid(row=0, column=5, padx=(4, 0))
 
     def _build_dashboard(self):
-        self.dashboard = tk.Frame(self.content, bg=BG)
-        self.dashboard.grid(row=1, column=0, sticky="nsew", padx=7, pady=3)
+        self.dashboard = tk.Frame(self.workspace_area, bg=BG)
+        self.dashboard.grid(row=0, column=0, sticky="nsew")
         for col, weight in enumerate((3, 6, 4)):
             self.dashboard.grid_columnconfigure(col, weight=weight, uniform="dashcols")
         for row, weight in enumerate((6, 4, 4)):
@@ -2362,12 +2524,239 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
                 highlightbackground=CYAN if active else SIDEBAR,
                 highlightthickness=1 if active else 0)
         self._set_activity(f"{label} module selected")
-        if label == "Agents":
+        if label == "Command Center":
+            self.window_manager.show_dashboard()
+        elif label == "Agents":
             self._open_agent_tracker()
+        elif label == "Employees":
+            self._open_employee_intelligence()
         elif label in self._workspace_modules():
             self._open_workspace_window(label)
             if hasattr(self, "assistant"):
                 self.assistant.active_workspace_module = label
+
+    def _open_voice_control(self):
+        handle = self.window_manager.open(
+            "Voice Control", title="J.A.R.V.I.S. | Voice Control",
+            width=820, height=560, min_width=560, min_height=360,
+            on_close=self._voice_control_window_closed)
+        self.voice_control_window = handle
+        if not self.voice_control_panel:
+            self.voice_control_panel = VoiceControlWindow(
+                handle.content, self.voice_service)
+        self.voice_control_panel.set_state(
+            "listening" if self.voice_service.is_listening else "paused")
+
+    def _voice_control_window_closed(self):
+        if self.voice_control_panel:
+            self.voice_control_panel.close()
+        self.voice_control_panel = None
+        self.voice_control_window = None
+
+    def _open_settings(self):
+        handle = self.window_manager.open(
+            "Settings", title="J.A.R.V.I.S. | Settings",
+            width=620, height=420, min_width=400, min_height=300)
+        if getattr(handle, "_settings_built", False):
+            return
+        handle._settings_built = True
+        panel = handle.content
+        panel.configure(bg=BG)
+        tk.Label(panel, text="VOICE & WORKSPACE SETTINGS", bg=BG, fg=CYAN,
+                 font=("Segoe UI", 15, "bold")).pack(anchor="w", padx=22, pady=(22, 8))
+        tk.Label(
+            panel,
+            text="Voice recognition uses the existing Jarvis microphone and speech services. "
+                 "Paused mode keeps only the start-listening phrase available.",
+            bg=BG, fg=MUTED, justify="left", wraplength=520,
+            font=("Segoe UI", 9)).pack(anchor="w", padx=22, pady=(0, 18))
+        tk.Button(
+            panel, text="OPEN VOICE CONTROL", command=self._open_voice_control,
+            bg=PANEL2, fg=CYAN, activebackground="#16374a",
+            relief="flat", padx=14, pady=8,
+            font=("Segoe UI", 9, "bold"), cursor="hand2").pack(anchor="w", padx=22)
+
+    def _open_managed_module(self, target):
+        if target == "Dashboard":
+            self.window_manager.show_dashboard()
+        elif target == "Face Recognition":
+            self._open_face_recognition()
+        elif target == "HD Camera":
+            self._open_hd_camera()
+        elif target in ("Employee Management", "Attendance"):
+            self._open_employee_intelligence()
+        elif target == "Agents":
+            self._open_agent_tracker()
+        elif target == "Conversation History":
+            self._open_conversation_window()
+        elif target == "Voice Control":
+            self._open_voice_control()
+        elif target == "Settings":
+            self._open_settings()
+        else:
+            module = {
+                "Project Management": "Project Tracking",
+                "Reports": "Performance Analytics",
+                "Calendar": "Meetings & Calendar",
+                "Meetings": "Meetings & Calendar",
+            }.get(target, target)
+            if module in self._workspace_modules():
+                self._open_workspace_window(module)
+            else:
+                self._set_activity(f"{target} is not available in this Jarvis build.")
+
+    def _close_managed_module(self, target):
+        if target == "Dashboard":
+            self.window_manager.show_dashboard()
+        elif target == "Face Recognition":
+            self.window_manager.close("Face Recognition")
+        elif target == "HD Camera":
+            self.window_manager.close("HD Camera")
+        elif target in ("Employee Management", "Attendance"):
+            if getattr(self, "employee_intelligence_view", None):
+                self.employee_intelligence_view.close()
+        elif target == "Agents":
+            self._close_agent_tracker()
+        elif target == "Conversation History":
+            handle = self.conversation_window
+            if handle:
+                self.window_manager.close(handle)
+        else:
+            module = {
+                "Project Management": "Project Tracking",
+                "Reports": "Performance Analytics",
+                "Calendar": "Meetings & Calendar",
+                "Meetings": "Meetings & Calendar",
+            }.get(target, target)
+            self.window_manager.close(module)
+
+    def _open_face_recognition(self):
+        existing = self.face_recognition_window
+        if existing and existing.winfo_exists():
+            existing.deiconify()
+            existing.lift()
+            existing.focus_force()
+            return
+
+        employee_view = getattr(self, "employee_intelligence_view", None)
+        if employee_view and employee_view.camera_thread and employee_view.camera_thread.is_alive():
+            employee_view._stop_camera()
+            self._set_activity("Employee camera paused for face recognition.")
+        self.face_recognition_resume_camera = bool(
+            self.camera_process and self.camera_process.poll() is None)
+        self._stop_embedded_camera()
+        handle = self.window_manager.open(
+            "Face Recognition", title="J.A.R.V.I.S. | Face Recognition",
+            width=900, height=610, min_width=620, min_height=420,
+            on_close=self._face_recognition_closed)
+        self.face_recognition_window = handle
+        try:
+            self.face_recognition_view = FaceRecognitionView(
+                handle.content, PROJECT_ROOT, self.member_photo_dir)
+        except tk.TclError as exc:
+            self.window_manager.close(handle)
+            messagebox.showerror("Face Recognition", str(exc), parent=self.root)
+            return
+
+    def _face_recognition_closed(self):
+        view = self.face_recognition_view
+        self.face_recognition_view = None
+        self.face_recognition_window = None
+        camera_released = True
+        if view:
+            camera_released = view.close()
+        resume_camera = self.face_recognition_resume_camera
+        self.face_recognition_resume_camera = False
+        if resume_camera and camera_released and not self.closed:
+            self.root.after(500, self._start_embedded_camera)
+        elif resume_camera and not camera_released:
+            self._set_activity("Face recognition camera did not release; the dashboard camera was not restarted.")
+
+    def _open_hd_camera(self):
+        existing = self.hd_camera_window
+        if existing and existing.winfo_exists():
+            existing.deiconify()
+            existing.lift()
+            existing.focus_force()
+            return
+
+        face_view = getattr(self, "face_recognition_view", None)
+        if face_view and face_view.running:
+            self._set_activity("Stop Face Recognition before opening the HD Camera.")
+            return
+        employee_view = getattr(self, "employee_intelligence_view", None)
+        if employee_view and employee_view.camera_thread and employee_view.camera_thread.is_alive():
+            self._set_activity("Stop the Employee camera action before opening the HD Camera.")
+            return
+
+        self.hd_camera_resume_dashboard_camera = bool(
+            self.camera_process and self.camera_process.poll() is None)
+        if self.hd_camera_resume_dashboard_camera:
+            self._stop_embedded_camera()
+        handle = self.window_manager.open(
+            "HD Camera", title="J.A.R.V.I.S. | HD Camera",
+            width=960, height=680, min_width=680, min_height=480,
+            on_close=self._hd_camera_closed)
+        self.hd_camera_window = handle
+        try:
+            self.hd_camera_view = HDCameraView(handle.content)
+        except (OSError, RuntimeError, tk.TclError) as exc:
+            self.window_manager.close(handle)
+            messagebox.showerror("HD Camera", str(exc), parent=self.root)
+
+    def _hd_camera_closed(self):
+        view = self.hd_camera_view
+        self.hd_camera_view = None
+        self.hd_camera_window = None
+        camera_released = True
+        if view:
+            camera_released = view.close()
+        resume_camera = self.hd_camera_resume_dashboard_camera
+        self.hd_camera_resume_dashboard_camera = False
+        if resume_camera and camera_released and not self.closed:
+            self.root.after(500, self._start_embedded_camera)
+        elif resume_camera and not camera_released:
+            self._set_activity("HD camera did not release; the dashboard camera was not restarted.")
+
+    def _handle_window_action(self, action, target):
+        if action == "open":
+            self._open_managed_module(target)
+        elif action == "close":
+            self._close_managed_module(target)
+        elif action == "close_all":
+            self.window_manager.close_all()
+        elif action == "close_active":
+            if self.window_manager.active:
+                self.window_manager.close(self.window_manager.active)
+        elif action == "minimize_active":
+            if self.window_manager.active:
+                self.window_manager.minimize(self.window_manager.active)
+        elif action == "maximize_active":
+            if self.window_manager.active and not self.window_manager.active.maximized:
+                self.window_manager.toggle_maximize(self.window_manager.active)
+        elif action == "restore_active":
+            if self.window_manager.active:
+                active = self.window_manager.active
+                if active.maximized:
+                    self.window_manager.toggle_maximize(active)
+                else:
+                    self.window_manager.restore(active)
+        elif action == "minimize_all":
+            self.window_manager.minimize_all()
+        elif action == "restore_all":
+            self.window_manager.restore_all()
+        elif action == "cascade":
+            self.window_manager.cascade()
+        elif action == "tile_horizontal":
+            self.window_manager.tile_horizontal()
+        elif action == "tile_vertical":
+            self.window_manager.tile_vertical()
+        elif action == "show_all":
+            self.window_manager.restore_all()
+            names = ", ".join(self.window_manager.open_names()) or "No module windows are open."
+            self._set_activity(f"Open windows: {names}")
+        elif action == "dashboard":
+            self.window_manager.show_dashboard()
 
     @staticmethod
     def _workspace_modules():
@@ -2568,6 +2957,12 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
     def _set_state(self, state):
         self.state = state
         self.core.set_state(state)
+        voice_panel = getattr(self, "voice_control_panel", None)
+        if voice_panel:
+            if hasattr(self, "assistant") and self.assistant.microphone_muted:
+                voice_panel.set_state("paused")
+            else:
+                voice_panel.set_state(state)
         if self.sidebar_hologram and self.sidebar_hologram.winfo_exists():
             self.sidebar_hologram.set_state(state)
         if self.hologram_status and self.hologram_status.winfo_exists():
@@ -2588,7 +2983,7 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
         text, color = labels.get(state, labels["idle"])
         if hasattr(self, "assistant") and self.assistant.microphone_muted:
             self.status_badge.config(text="VOICE STATUS  /  MUTED", fg=AMBER)
-            self.talk_button.config(text="MICROPHONE MUTED  /  SAY 'HEY JARVIS UNMUTE'")
+            self.talk_button.config(text="VOICE PAUSED  /  SAY 'START LISTENING'")
             return
         self.status_badge.config(text=text, fg=color)
         if state == "listening":
@@ -2614,6 +3009,10 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
                 elif kind == "message":
                     role, message = event[1], event[2]
                     self._append_conversation(role, message)
+                    voice_panel = getattr(self, "voice_control_panel", None)
+                    if voice_panel:
+                        speaker = "YOU" if role == "you" else "JARVIS" if role == "jarvis" else "SYSTEM"
+                        voice_panel.add_history(speaker, message)
                     if role == "you":
                         self.command_latest.config(text=message)
                         self.command_result.config(text="PROCESSING", fg=CYAN)
@@ -2632,6 +3031,12 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
                 elif kind == "camera_photo":
                     self._display_captured_photo(event[1])
                 elif kind == "ui":
+                    if event[1] == "window_action":
+                        self._handle_window_action(event[2], event[3])
+                    elif event[1] == "voice_control_state":
+                        voice_panel = getattr(self, "voice_control_panel", None)
+                        if voice_panel:
+                            voice_panel.set_state(event[2])
                     if event[1] == "volume_popup":
                         self._show_volume_popup(int(event[2]))
                     if event[1] == "open_meeting_details":
@@ -2704,6 +3109,8 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
                         self._start_embedded_camera()
                     elif event[1] == "stop_camera":
                         self._stop_embedded_camera()
+                    elif event[1] == "dashboard_camera":
+                        self._set_dashboard_camera(bool(event[2]))
                     elif event[1] == "member_gallery":
                         self._open_member_gallery(autoplay=True)
                     elif event[1] == "close_member_gallery":
@@ -2765,6 +3172,12 @@ class JarvisWindow(CameraWindowsMixin, ConversationWindowsMixin, PerformanceWind
 
     def close(self):
         self.closed = True
+        auth_window = getattr(self, "auth_window", None)
+        if auth_window:
+            auth_window.close()
+            self.auth_window = None
+        if hasattr(self, "window_manager"):
+            self.window_manager.close_all()
         if hasattr(self, "assistant"):
             self.assistant.close()
         if self.camera_process and self.camera_process.poll() is None:

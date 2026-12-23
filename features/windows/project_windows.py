@@ -20,7 +20,6 @@ from components.theme.ui_theme import *
 class ProjectWindowsMixin:
     def _build_project_tracking_window(self, window):
             window.configure(bg="#06101c")
-            window.title("J.A.R.V.I.S. | Project Tracking")
 
             header = tk.Frame(window, bg="#06101c")
             header.pack(fill="x", padx=8, pady=(7, 6))

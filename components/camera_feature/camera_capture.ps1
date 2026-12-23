@@ -55,7 +55,8 @@ try {
             break
         }
         Save-CameraFrame $capture $jpeg $PreviewPath
-        if (-not $photoSaved -and $timer.Elapsed.TotalSeconds -ge $AutoCaptureSeconds) {
+        if ($AutoCaptureSeconds -gt 0 -and -not $photoSaved -and
+            $timer.Elapsed.TotalSeconds -ge $AutoCaptureSeconds) {
             $parent = [System.IO.Path]::GetDirectoryName($CapturePath)
             if (-not [System.IO.Directory]::Exists($parent)) {
                 [System.IO.Directory]::CreateDirectory($parent) | Out-Null

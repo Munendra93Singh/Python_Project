@@ -27,28 +27,13 @@ class AgentsWindowsMixin:
                 self.agent_tracker_window.lift()
                 return
 
-            window = tk.Toplevel(self.root)
-            self.agent_tracker_window = window
-            window.withdraw()
-            window.title("Employees Team Tracker")
-            self.root.update_idletasks()
-            screen_width = window.winfo_screenwidth()
-            screen_height = window.winfo_screenheight()
-            root_x = self.root.winfo_rootx()
-            root_y = self.root.winfo_rooty()
-            left = root_x + min(400, max(300, self.root.winfo_width() // 3))
-            left = max(0, min(left, max(0, screen_width - 862)))
-            top = min(root_y + 82, max(0, screen_height - 512))
-            width = min(self.root.winfo_width() - (left - root_x) - 12,
-                        screen_width - left - 12)
-            height = min(self.root.winfo_height() - 100, screen_height - top - 12)
-            width = max(850, width)
-            height = max(400, height)
-            window.geometry(f"{width}x{height}+{left}+{top}")
-            window.minsize(850, 600)
+            handle = self.window_manager.open(
+                "Agents", title="Employees Team Tracker", width=920, height=650,
+                min_width=600, min_height=380,
+                on_close=self._agent_tracker_window_closed)
+            self.agent_tracker_window = handle
+            window = handle.content
             window.configure(bg="#f2f5fa")
-            window.transient(self.root)
-            window.protocol("WM_DELETE_WINDOW", self._close_agent_tracker)
 
             header = tk.Frame(window, bg="white", highlightbackground="#dce4ef", highlightthickness=1)
             header.pack(fill="x", padx=12, pady=(12, 6))
@@ -81,7 +66,6 @@ class AgentsWindowsMixin:
             # Active calls are shown in the call popup and on the employee cards.
             self.active_calls_panel = tk.Frame(window, bg="#f2f5fa")
             self._render_tracker_sections()
-            window.after_idle(lambda: (window.deiconify(), window.lift(), window.focus_force()))
 
     def _render_tracker_sections(self):
             if not (self.agent_tracker_window and self.agent_tracker_window.winfo_exists()):
@@ -229,8 +213,15 @@ class AgentsWindowsMixin:
 
     def _close_agent_tracker(self):
             if self.agent_tracker_window and self.agent_tracker_window.winfo_exists():
-                self.agent_tracker_window.destroy()
+                self.window_manager.close(self.agent_tracker_window)
+            else:
+                self._agent_tracker_window_closed()
+
+    def _agent_tracker_window_closed(self):
             self.agent_tracker_window = None
+            add_dialog = self.window_manager.windows.get("Add Agent Employee")
+            if add_dialog:
+                self.window_manager.close(add_dialog)
             self._set_activity("Employee tracker closed")
 
     def _start_team_call(self):
@@ -246,12 +237,16 @@ class AgentsWindowsMixin:
             self._render_dashboard_employees()
 
     def _add_tracker_employee(self, parent):
-            dialog = tk.Toplevel(parent)
-            dialog.title("Add employee")
-            dialog.geometry("340x145")
+            existing = self.window_manager.windows.get("Add Agent Employee")
+            if existing and existing.winfo_exists():
+                existing.deiconify()
+                existing.lift()
+                return
+            dialog_handle = self.window_manager.open(
+                "Add Agent Employee", title="Add employee",
+                width=380, height=210, min_width=320, min_height=180)
+            dialog = dialog_handle.content
             dialog.configure(bg=PANEL)
-            dialog.transient(parent)
-            dialog.grab_set()
             tk.Label(dialog, text="EMPLOYEE NAME", bg=PANEL, fg=CYAN,
                      font=("Segoe UI", 9, "bold")).pack(anchor="w", padx=14, pady=(14, 4))
             name_input = tk.Entry(dialog, bg=PANEL2, fg=TEXT, insertbackground=TEXT,
@@ -264,7 +259,7 @@ class AgentsWindowsMixin:
                 if not name:
                     return
                 if any(person["name"].casefold() == name.casefold() for person in self.agent_people):
-                    dialog.destroy()
+                    self.window_manager.close(dialog_handle)
                     return
                 next_id = len(self.agent_people) + 1
                 emp_id = f"EMP{next_id:03d}"
@@ -274,7 +269,7 @@ class AgentsWindowsMixin:
                     "department": "General",
                     "status": "Off",
                 })
-                dialog.destroy()
+                self.window_manager.close(dialog_handle)
                 self._render_tracker_sections()
                 self._render_dashboard_employees()
 
@@ -315,20 +310,15 @@ class AgentsWindowsMixin:
                 existing.deiconify()
                 existing.lift()
                 return
-            window = tk.Toplevel(self.root)
-            self.agent_call_windows[key] = window
-            window.withdraw()
-            window.title(f"Teams {mode.title()} Call | {employee['name']}")
             width, height = (520, 450) if mode == "video" else (440, 380)
-            tracker = self.agent_tracker_window
-            placement_window = tracker if tracker and tracker.winfo_exists() else self.root
-            placement_window.update_idletasks()
-            x = placement_window.winfo_rootx() + max(0, (placement_window.winfo_width() - width) // 2)
-            y = placement_window.winfo_rooty() + max(0, (placement_window.winfo_height() - height) // 2)
-            window.geometry(f"{width}x{height}+{x}+{y}")
+            handle = self.window_manager.open(
+                f"Agent Call: {key}",
+                title=f"Teams {mode.title()} Call | {employee['name']}",
+                width=width, height=height, min_width=360, min_height=300,
+                on_close=lambda call_key=key: self._end_agent_call(call_key))
+            self.agent_call_windows[key] = handle
+            window = handle.content
             window.configure(bg="#f5f7fb")
-            window.transient(self.root)
-            window.protocol("WM_DELETE_WINDOW", lambda call_key=key: self._end_agent_call(call_key))
 
             tk.Label(window, text=f"TEAMS {mode.upper()} CALL  •  DEMO", bg="#e5f9f0", fg="#07875a",
                      font=("Segoe UI", 9, "bold"), padx=9, pady=4).pack(anchor="w", padx=18, pady=(15, 5))
@@ -376,7 +366,6 @@ class AgentsWindowsMixin:
                       bg="#e5484d", fg="white", activebackground="#c8343a", activeforeground="white",
                       relief="flat", padx=22, pady=8, font=("Segoe UI", 9, "bold"),
                       cursor="hand2").pack(pady=(1, 12))
-            window.after_idle(lambda: (window.deiconify(), window.lift(), window.focus_force()))
 
     def _render_active_calls(self):
             if not hasattr(self, "active_calls_panel") or not self.active_calls_panel.winfo_exists():
@@ -415,7 +404,8 @@ class AgentsWindowsMixin:
             call = self.active_agent_calls.pop(key, None)
             call_window = self.agent_call_windows.pop(key, None)
             if call_window and call_window.winfo_exists():
-                call_window.destroy()
+                call_window.on_close = None
+                self.window_manager.close(call_window)
             if call and getattr(self, "assistant", None):
                 if self.assistant.active_agent_call_name and self.assistant.active_agent_call_name.casefold() == key:
                     self.assistant.active_agent_call_name = None
@@ -435,7 +425,8 @@ class AgentsWindowsMixin:
             call["mode"] = mode
             old_window = self.agent_call_windows.pop(key, None)
             if old_window and old_window.winfo_exists():
-                old_window.destroy()
+                old_window.on_close = None
+                self.window_manager.close(old_window)
             self._render_active_calls()
             self._render_tracker_sections()
             self._render_dashboard_employees()

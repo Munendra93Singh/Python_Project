@@ -27,18 +27,18 @@ class CameraWindowsMixin:
             titlebar.pack(fill="x", padx=7, pady=(6, 3))
             tk.Label(titlebar, text="CAMERA", bg=PANEL, fg="#a8c9d8",
                      font=("Segoe UI", 8, "bold")).pack(side="left")
-            self.camera_live_badge = tk.Label(titlebar, text="●  LIVE", bg=PANEL, fg=GREEN,
+            self.camera_live_badge = tk.Label(titlebar, text="●  OFF", bg=PANEL, fg=MUTED,
                                               font=("Segoe UI", 7, "bold"))
             self.camera_live_badge.pack(side="right")
             preview_frame = tk.Frame(panel, bg="#020912", height=112)
             preview_frame.pack(fill="x", padx=6, pady=3)
             preview_frame.pack_propagate(False)
-            self.camera_preview_label = tk.Label(preview_frame, text="CAMERA STARTING",
+            self.camera_preview_label = tk.Label(preview_frame, text="CAMERA OFF",
                                                  bg="#020912", fg=MUTED,
                                                  font=("Segoe UI", 6, "bold"))
             self.camera_preview_label.pack(expand=True)
-            self.camera_timer_label = tk.Label(panel, text="CAMERA STARTING...",
-                                               bg=PANEL, fg=CYAN,
+            self.camera_timer_label = tk.Label(panel, text="CAMERA OFF",
+                                               bg=PANEL, fg=MUTED,
                                                font=("Segoe UI", 6, "bold"))
             self.camera_timer_label.pack(pady=(2, 3))
             tk.Button(panel, text="View Full Screen",
@@ -47,7 +47,7 @@ class CameraWindowsMixin:
                       activeforeground=CYAN, relief="flat",
                       font=("Segoe UI", 7, "bold"), padx=5, pady=4,
                       cursor="hand2").pack(fill="x", padx=6, pady=(0, 6))
-            tk.Label(panel, text="VOICE: START / STOP CAMERA", bg=PANEL, fg=MUTED,
+            tk.Label(panel, text="SAY: HEY JARVIS, CAMERA ON / OFF", bg=PANEL, fg=MUTED,
                      font=("Segoe UI", 6, "bold")).pack(pady=(0, 5))
             self.camera_settings_button = tk.Button(
                 panel, text="CAMERA SETTINGS", command=self._open_camera_settings,

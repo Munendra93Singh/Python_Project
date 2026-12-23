@@ -1100,6 +1100,8 @@ class JarvisAssistant:
         self.commands = queue.Queue()
         self.stop_event = threading.Event()
         self.microphone_muted = False
+        self.command_router = None
+        self.voice_command_service = None
         self.user_name = None
         self.last_opened_app = None
         self.pending_agent_call = None
@@ -1200,6 +1202,26 @@ class JarvisAssistant:
             return text
         return text.rstrip(" .!?ә") + ", Sir."
 
+    def _route_camera_toggle(self, normalized, enabled, engine):
+        if re.search(r"\bmeeting\s+(?:camera|video)\b", normalized):
+            self.emit(("ui", "meeting_camera", enabled))
+            response = (
+                "Meeting camera on kar diya, Boss." if enabled
+                else "Meeting camera off kar diya, Boss.")
+        elif getattr(self, "active_agent_call_name", None):
+            self.emit((
+                "ui", "set_agent_call_mode",
+                "video" if enabled else "audio"))
+            response = (
+                "Call camera on kar diya, Boss." if enabled
+                else "Call camera off kar diya, Boss.")
+        else:
+            self.emit(("ui", "dashboard_camera", enabled))
+            response = (
+                "Dashboard camera on kar diya, Boss." if enabled
+                else "Dashboard camera off kar diya, Boss.")
+        self._say_response(response, engine)
+
     def _handle_query(self, query, engine):
         self.emit(("state", "thinking"))
         normalized = query.lower().strip()
@@ -1239,20 +1261,15 @@ class JarvisAssistant:
             self._say_response("Song band kar diya, Boss.", engine)
             return
         if re.search(
-                r"\b(?:camera|video)\s+(?:on|off|band|chalu|chalu karo|band karo)\b",
-                normalized) or re.search(
-                r"\b(?:turn\s+(?:on|off)\s+(?:the\s+)?camera|"
-                r"open\s+camera|close\s+camera)\b",
+                r"\b(?:camera|video)\s+(?:on|off|band(?:\s+karo)?|"
+                r"chalu(?:\s+karo)?)\b|"
+                r"\b(?:turn|switch)\s+(?:(?:the\s+)?camera\s+(?:on|off)|"
+                r"(?:on|off)\s+(?:the\s+)?camera)\b|"
+                r"\b(?:open|close|start|stop)\s+(?:the\s+)?camera\b",
                 normalized):
             camera_on = bool(re.search(
-                r"\b(?:on|chalu|open|turn\s+on)\b", normalized))
-            self.emit(("ui", "start_camera" if camera_on else "stop_camera"))
-            self.emit(("ui", "meeting_camera", camera_on))
-            self.emit(("ui", "set_agent_call_mode",
-                      "video" if camera_on else "audio"))
-            self._say_response(
-                "Meeting camera on kar diya, Boss." if camera_on
-                else "Meeting camera off kar diya, Boss.", engine)
+                r"\b(?:on|chalu|open|start)\b", normalized))
+            self._route_camera_toggle(normalized, camera_on, engine)
             return
         if re.search(r"\b(?:mute|unmute)\b", normalized) and re.search(
                 r"\b(?:mic|microphone)\b", normalized):
@@ -1305,20 +1322,26 @@ class JarvisAssistant:
             self._say_response("Microphone unmuted. Main sun raha hoon.", engine)
             return
         if normalized == "__startup_greeting__":
-            hour = datetime.now().hour
-            if 5 <= hour < 12:
-                greeting = "Good morning, Boss"
-            elif 12 <= hour < 17:
-                greeting = "Good afternoon, Boss"
-            else:
-                greeting = "Good evening, Boss"
+            greeting = (
+                "Welcome, Sir. I am Jarvis, your personal assistant. "
+                "How can I help?")
             self._respond(greeting)
             self._speak(engine, greeting)
-            today = datetime.now()
-            self._speak(engine, today.strftime("Boss, aaj %A, %d %B %Y hai."))
-            self._speak(engine, "How are you, Boss?")
-            self.awaiting_mood_response = True
+            self.awaiting_mood_response = False
+            self.awaiting_help_response = True
             self.emit(("state", "listening"))
+            return
+        if normalized == "__face_authenticated__":
+            response = "Face identity successfully matched, Boss."
+            self._respond(response)
+            self._speak(engine, response)
+            self.emit(("state", "idle"))
+            return
+        if normalized == "__face_mismatch__":
+            response = "Sorry, Boss. Face identity did not match. Please try again."
+            self._respond(response)
+            self._speak(engine, response)
+            self.emit(("state", "idle"))
             return
         if normalized == "__mood_reply__":
             self._say_response("I'm glad to hear that, Boss. How can I help you?", engine)
@@ -1340,6 +1363,20 @@ class JarvisAssistant:
             self._speak(engine, response)
             self.emit(("state", "idle"))
             return
+
+        command_router = getattr(self, "command_router", None)
+        if command_router:
+            intent = command_router.resolve(normalized)
+            if intent:
+                service = getattr(self, "voice_command_service", None)
+                if intent.action == "stop_listening" and service:
+                    service.stop_listening()
+                elif intent.action == "start_listening" and service:
+                    service.start_listening()
+                else:
+                    self.emit(("ui", "window_action", intent.action, intent.target))
+                self._say_response(intent.response or "Done.", engine)
+                return
 
         # Voice navigation for each JARVIS workspace. "Task Manager" is
         # deliberately excluded here so it continues to open Windows Task Manager.
@@ -1696,8 +1733,7 @@ class JarvisAssistant:
             return
         if self._matches(normalized, ("jarvis camera on", "camera on", "open camera",
                                       "start camera", "camera kholo", "open windows camera")):
-            self.emit(("ui", "start_camera"))
-            self._say_response("Jarvis camera is starting. It will save a photo after 30 seconds, Boss.", engine)
+            self._route_camera_toggle(normalized, True, engine)
             return
         if self._matches(normalized, (
                 "stop camera", "camera off", "off camera", "off the camera",
@@ -1717,8 +1753,7 @@ class JarvisAssistant:
                 "jarvis please off camera", "jarvis please turn off the camera",
                 "jarvis please switch off the camera",
                 "camera band karo", "camera band kro", "camera band kar do")):
-            self.emit(("ui", "stop_camera"))
-            self._say_response("Camera off kar raha hoon, Boss. Jarvis baaki kaam karta rahega.", engine)
+            self._route_camera_toggle(normalized, False, engine)
             return
         if any(term in normalized for term in ("exit", "quit", "goodbye", "stop listening")):
             response = "Main yahin hoon, Sir. Jab zaroorat ho, Hey Jarvis kahiye."
@@ -2428,6 +2463,16 @@ class JarvisAssistant:
         """Greet on launch and wait for the user's spoken reply."""
         self.commands.put(("__startup_greeting__", None))
 
+    def announce_face_match(self):
+        """Speak the successful face-match message and signal when it finishes."""
+        finished = threading.Event()
+        self.commands.put(("__face_authenticated__", finished))
+        return finished
+
+    def announce_face_mismatch(self):
+        """Tell the user when the face profile does not match."""
+        self.commands.put(("__face_mismatch__", None))
+
     def stop_listening(self):
         self.stop_event.set()
 
@@ -2545,11 +2590,12 @@ class JarvisAssistant:
                 if self.microphone_muted:
                     muted_query = query.lower().strip()
                     if re.search(
-                            r"\b(?:unmute|un mute|microphone\s+on|mic\s+on|"
+                            r"\b(?:unmute|un mute|start listening|resume listening|"
+                            r"microphone\s+on|mic\s+on|"
                             r"turn\s+on\s+(?:the\s+)?(?:microphone|mic)|"
                             r"(?:mic|microphone)\s+(?:chalu|chaloo|on))\b",
                             muted_query):
-                        self.emit(("message", "you", heard_query))
+                        self.emit(("message", "you", query))
                         self.set_microphone_muted(False)
                         self.emit(("ui", "set_voice_muted", False))
                         finished = threading.Event()
